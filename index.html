@@ -727,6 +727,24 @@
       transform: translateY(0);
     }
 
+
+    /* Programa Presença (01/12) */
+    .presenca { background: var(--petroleo-dark); }
+    .presenca .presenca-grid { grid-template-columns: repeat(4, 1fr); }
+    .presenca .tool-card { cursor: default; }
+    .presenca .tool-tag { margin-bottom: .6rem; display:inline-block; }
+    .presenca-custo { color: var(--ouro-light) !important; font-weight: 600; margin-top: 1rem; }
+    .presenca-oferta { max-width: 820px; margin: 3rem auto 0; text-align: center; }
+    .presenca-oferta p { color: var(--text-secondary); line-height: 1.7; margin-bottom: 1rem; font-size: 1.05rem; }
+    .presenca-preco { color: var(--text-primary) !important; }
+    .presenca-preco strong { color: var(--ouro); }
+    .presenca-frase { font-size: 1.15rem !important; color: var(--text-primary) !important; margin: 1.5rem 0 2rem !important; }
+    .presenca-frase em { color: var(--ouro-light); }
+    .presenca-oferta .hero-cta { justify-content: center; display: flex; gap: 1rem; flex-wrap: wrap; }
+    .presenca-assinatura { font-size: .9rem !important; color: var(--text-muted) !important; margin-top: 1.5rem; }
+    .kit-form .email-label { display:block; text-align:left; font-size:.9rem; color: var(--text-secondary); margin-bottom:.4rem; }
+    @media (max-width: 1024px) { .presenca .presenca-grid { grid-template-columns: 1fr 1fr; max-width: 800px; } }
+    @media (max-width: 768px) { .presenca .presenca-grid { grid-template-columns: 1fr; max-width: 500px; } }
     @media (max-width: 1024px) {
       .tools-grid { grid-template-columns: 1fr; max-width: 500px; }
       .about-content { grid-template-columns: 1fr; gap: 2rem; }
@@ -961,6 +979,61 @@
     </div>
   </section>
 
+  <section class="tools presenca" id="presenca">
+    <div class="section-header reveal">
+      <p class="section-eyebrow">Programa Presença e Comunicação</p>
+      <h2 class="section-title">Você sabe o assunto.<br><em>Mas, na hora de falar, quem parece mais seguro leva o mérito.</em></h2>
+      <p class="section-desc">
+        Na reunião, você tinha a resposta certa e ficou quieto. Na apresentação, a voz falhou e a ideia boa pareceu fraca.
+        Na entrevista, você falou demais e não disse o que importava. Não é falta de competência. É falta de presença, e quem está do outro lado percebe.
+      </p>
+      <p class="section-desc presenca-custo">
+        Cada vez que isso acontece, alguém com menos preparo ocupa o espaço que era seu: na promoção, no projeto, no aumento.
+      </p>
+    </div>
+
+    <div class="tools-grid presenca-grid">
+      <div class="tool-card reveal">
+        <span class="tool-tag">Encontro 1</span>
+        <h3>Presença</h3>
+        <p>Voz, ritmo, pausa, olhar e postura. Você fala, eu corrijo na hora, você repete.</p>
+      </div>
+      <div class="tool-card reveal">
+        <span class="tool-tag">Encontro 2</span>
+        <h3>Estrutura</h3>
+        <p>Abertura que prende a atenção, história no meio e um final que fica na cabeça de quem ouviu.</p>
+      </div>
+      <div class="tool-card reveal">
+        <span class="tool-tag">Encontro 3</span>
+        <h3>Situação real</h3>
+        <p>Reunião, entrevista, negociação e aquela pergunta difícil que você evita.</p>
+      </div>
+      <div class="tool-card reveal">
+        <span class="tool-tag">Encontro 4</span>
+        <h3>Prova final</h3>
+        <p>Simulação completa da sua situação e um plano para os 30 dias seguintes.</p>
+      </div>
+    </div>
+
+    <div class="presenca-oferta reveal">
+      <p>
+        4 encontros individuais de 1h, ao vivo pelo Google Meet, um por semana. Mais da metade de cada encontro é prática.
+        Inclui a apostila, o Caderno de Aberturas e Finais de Impacto e o Roteiro de Preparação.
+      </p>
+      <p class="presenca-preco">
+        Condição de lançamento até 31/12: <strong>R$ 930 à vista</strong> ou 3x de R$ 331,89 no cartão. Você começa em dezembro ou em janeiro.
+      </p>
+      <p class="presenca-frase">
+        <em>2027 não precisa ser o ano em que você promete mudar. Pode ser o ano em que as pessoas começam a perceber que você mudou.</em>
+      </p>
+      <div class="hero-cta">
+        <a href="https://ig.me/m/reginaldonegocia" target="_blank" rel="noopener" class="btn btn-primary">Mandar PRESENÇA no direct</a>
+        <a href="mailto:reginaldonegocia@gmail.com?subject=PRESEN%C3%87A" class="btn btn-outline">Prefiro por e-mail</a>
+      </div>
+      <p class="presenca-assinatura">Reginaldo D'Elboux · 19 anos em Compras e negociação · Fundador da Krondex</p>
+    </div>
+  </section>
+
   <section class="kit-section">
     <div class="kit-container reveal">
       <span class="kit-badge">Material Exclusivo</span>
@@ -976,7 +1049,8 @@
         <input type="hidden" name="_subject" value="[Kit de Decisão] Nova solicitação">
         <input type="hidden" name="origem" value="home_kit_section">
 
-        <input type="email" name="email" placeholder="Seu melhor e-mail" required>
+        <label for="home-kit-email" class="email-label">Seu e-mail (o Kit chega na hora)</label>
+        <input type="email" id="home-kit-email" name="email" placeholder="Seu melhor e-mail" required>
 
         <div class="checkbox-group">
           <input type="checkbox" id="lgpd" name="lgpd_consent" required>
