@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    // Quem abrir o endereço antigo (protocoloradar.github.io/reginaldo-negocia) vai para o site oficial, na mesma página
+    if (location.hostname.endsWith('github.io')) {
+      location.replace('https://reginaldonegocia.com.br' + (location.pathname.replace(/^\/reginaldo-negocia/, '') || '/') + location.search + location.hash);
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Em 15 minutos, Reginaldo abre 1 contrato seu e mostra onde o dinheiro está escapando. Para dono e financeiro de empresa média.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Reginaldo Negocia">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Abrir 1 contrato em 15 minutos | Reginaldo Negocia">
+  <meta property="og:description" content="Seu fornecedor já mandou o reajuste? Em 15 minutos a gente abre 1 contrato seu e vê onde o dinheiro está escapando.">
+  <meta property="og:url" content="https://reginaldonegocia.com.br/contrato">
+  <meta property="og:image" content="https://reginaldonegocia.com.br/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Abrir 1 contrato em 15 minutos | Reginaldo Negocia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --petroleo: #0B1D2E;
+      --petroleo-light: #122B42;
+      --petroleo-dark: #06121C;
+      --ouro: #C9A84C;
+      --ouro-light: #D4B76A;
+      --ouro-dark: #A68A3C;
+      --noir: #0A0A0A;
+      --text-primary: #F0F2F5;
+      --text-secondary: rgba(240, 242, 245, 0.65);
+      --text-muted: rgba(240, 242, 245, 0.4);
+      --border: rgba(201, 168, 76, 0.15);
+      --border-hover: rgba(201, 168, 76, 0.4);
+      --glass: rgba(11, 29, 46, 0.85);
+      --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--petroleo);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--petroleo-dark); }
+    ::-webkit-scrollbar-thumb { background: var(--ouro-dark); border-radius: 3px; }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.2rem 4%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--ouro);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+    .logo span { color: var(--text-primary); font-weight: 400; }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--ouro);
+      transition: var(--transition);
+    }
+    .nav-links a:hover { color: var(--ouro); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links .highlight {
+      border: 1px solid var(--ouro);
+      padding: 0.5rem 1.2rem;
+      color: var(--ouro);
+      border-radius: 2px;
+    }
+    .nav-links .highlight::after { display: none; }
+    .nav-links .highlight:hover {
+      background: var(--ouro);
+      color: var(--petroleo-dark);
+    }
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--ouro);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .page-header {
+      padding: 10rem 4% 4rem;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .page-eyebrow {
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: var(--ouro);
+      margin-bottom: 1rem;
+    }
+    .page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      margin-bottom: 1rem;
+    }
+    .page-title em { font-style: italic; color: var(--ouro); }
+    .page-desc {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .kit-container {
+      max-width: 900px;
+      margin: 0 auto 6rem;
+      padding: 0 4%;
+    }
+
+    .kit-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      margin-bottom: 4rem;
+    }
+
+    .kit-visual {
+      background: linear-gradient(135deg, var(--petroleo-light), var(--petroleo));
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      aspect-ratio: 3/4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kit-visual::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(201, 168, 76, 0.05), transparent 60%);
+    }
+
+    .kit-visual h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .kit-visual .subtitle {
+      font-size: 0.9rem;
+      color: var(--ouro);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .kit-visual .line {
+      width: 60px;
+      height: 1px;
+      background: var(--ouro);
+      margin: 1.5rem auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .kit-visual .author {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    .kit-form-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin-bottom: 1rem;
+    }
+
+    .kit-form-section p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .kit-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .kit-form input[type="email"] {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      padding: 1rem 1.5rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--text-primary);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .kit-form input[type="email"]::placeholder { color: var(--text-muted); }
+    .kit-form input[type="email"]:focus {
+      border-color: var(--ouro);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.5rem 0;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 16px; height: 16px;
+      margin-top: 2px;
+      accent-color: var(--ouro);
+      cursor: pointer;
+    }
+
+    .checkbox-group label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      cursor: pointer;
+    }
+
+    .checkbox-group label a { color: var(--ouro); text-decoration: underline; }
+
+    .kit-form button { width: 100%; margin-top: 0.5rem; }
+
+    .kit-note {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 1rem;
+    }
+
+    .success-message {
+      display: none;
+      text-align: center;
+      padding: 2rem 0;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .success-message.active {
+      display: block;
+    }
+
+    .success-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .success-message h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+    }
+
+    .success-message p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .download-btn {
+      display: inline-block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .kit-contents {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .content-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .content-card .icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .content-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .content-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 1rem 2.5rem;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--ouro);
+      color: var(--petroleo-dark);
+    }
+
+    .btn-primary:hover {
+      background: var(--ouro-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(201, 168, 76, 0.2);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ouro);
+      border: 1px solid var(--ouro);
+    }
+
+    .btn-outline:hover {
+      background: var(--ouro);
+      color: var(--petroleo-dark);
+    }
+
+    footer {
+      background: var(--noir);
+      border-top: 1px solid var(--border);
+      padding: 4rem 4% 2rem;
+      margin-top: auto;
+    }
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .footer-brand .logo {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 300px;
+    }
+    .footer-col h4 {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--ouro);
+      margin-bottom: 1.5rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.75rem; }
+    .footer-col a {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .footer-col a:hover { color: var(--ouro); }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-bottom p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .footer-social { display: flex; gap: 1.5rem; }
+    .footer-social a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      transition: var(--transition);
+    }
+    .footer-social a:hover { color: var(--ouro); }
+
+    @media (max-width: 1024px) {
+      .kit-hero { grid-template-columns: 1fr; }
+      .kit-visual { max-width: 300px; margin: 0 auto; }
+      .kit-contents { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: block; }
+      .page-header { padding: 8rem 6% 3rem; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+    .ponte { margin-top: 2.5rem; padding: 2rem; border: 1px solid var(--border-hover, rgba(201,168,76,.4)); border-radius: 4px; background: rgba(201,168,76,0.05); text-align: center; }
+    .ponte p { font-size: .95rem; color: var(--text-primary); line-height: 1.7; max-width: 560px; margin: 0 auto 1.4rem; }
+    .ponte .btn { display: inline-block; }
+  
+    .ct-wrap{max-width:1100px;margin:0 auto 80px;padding:0 24px;display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
+    .ct-side h2{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--ouro);margin:0 0 14px;font-weight:600;line-height:1.15}
+    .ct-side p{color:var(--text-secondary);line-height:1.7;margin:0 0 16px}
+    .ct-steps{list-style:none;padding:0;margin:24px 0}
+    .ct-steps li{border-left:2px solid var(--ouro);padding:6px 0 6px 16px;margin-bottom:14px;color:var(--text-primary);line-height:1.5}
+    .ct-steps b{color:var(--ouro)}
+    .ct-box{border:1px solid var(--border);padding:20px 22px;margin-top:22px}
+    .ct-box h4{margin:0 0 8px;color:var(--text-primary);font-size:.95rem;letter-spacing:.04em;text-transform:uppercase}
+    .ct-box p{margin:0;font-size:.95rem}
+    .ct-form{border:1px solid var(--border-hover);padding:32px 30px;background:rgba(11,29,46,.55)}
+    .ct-form h3{font-family:'Cormorant Garamond',serif;font-size:1.7rem;margin:0 0 6px;color:var(--text-primary)}
+    .ct-form .sub{color:var(--text-secondary);margin:0 0 22px;font-size:.95rem}
+    .ct-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .ct-form input[type=text],.ct-form input[type=email],.ct-form input[type=tel]{width:100%;box-sizing:border-box;background:transparent;border:1px solid var(--border-hover);color:var(--text-primary);padding:13px 14px;font:inherit;margin-bottom:12px}
+    .ct-q{margin:18px 0 6px;color:var(--text-primary);font-weight:500;font-size:.98rem}
+    .ct-q span{color:var(--ouro);margin-right:6px}
+    .ct-opts{display:flex;flex-wrap:wrap;gap:8px}
+    .ct-opts label{border:1px solid var(--border-hover);padding:9px 13px;cursor:pointer;color:var(--text-secondary);font-size:.92rem;user-select:none}
+    .ct-opts input{position:absolute;opacity:0;pointer-events:none}
+    .ct-opts input:checked + span{color:var(--petroleo-dark)}
+    .ct-opts label:has(input:checked){background:var(--ouro);color:var(--petroleo-dark);border-color:var(--ouro)}
+    .ct-form .checkbox-group{margin:22px 0 18px}
+    .ct-form .btn{width:100%}
+    .ct-ok{display:none;border:1px solid var(--ouro);padding:30px;text-align:left}
+    .ct-ok.active{display:block}
+    .ct-ok h3{font-family:'Cormorant Garamond',serif;color:var(--ouro);font-size:1.8rem;margin:0 0 10px}
+    .ct-ok p{color:var(--text-secondary);line-height:1.7}
+    .ct-erro{color:#e9a0a0;font-size:.9rem;display:none;margin-top:10px}
+    @media (max-width:860px){.ct-wrap{grid-template-columns:1fr}.ct-row{grid-template-columns:1fr}}
+  </style>
+  <script>
+    // Envia formulários do Formspree sem sair da página
+    // De onde a pessoa veio (primeira página da visita): utm_source ou site de origem
+    window.rnCanal = (function () {
+      try {
+        var c = sessionStorage.getItem('rn_canal');
+        if (c) return c;
+        var q = new URLSearchParams(location.search), u = q.get('utm_source');
+        if (u) c = u + (q.get('utm_medium') ? '/' + q.get('utm_medium') : '') + (q.get('utm_campaign') ? '/' + q.get('utm_campaign') : '');
+        else if (document.referrer && document.referrer.indexOf(location.hostname) < 0) c = new URL(document.referrer).hostname.replace(/^www\./, '');
+        else c = 'direto';
+        sessionStorage.setItem('rn_canal', c);
+        return c;
+      } catch (e) { return 'direto'; }
+    })();
+    window.rnEnviar = function (form, ok, falha) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var b = form.querySelector('[type=submit]'), t = b ? b.textContent : '';
+        if (b) { b.disabled = true; b.textContent = 'Enviando...'; }
+        var fd = new FormData(form);
+        fd.set('canal', window.rnCanal);
+        if (fd.get('_subject')) fd.set('_subject', fd.get('_subject') + ' · via ' + window.rnCanal);
+        var formspree = function () {
+          fetch(form.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
+            .then(function (r) { if (!r.ok) throw r; ok(); })
+            .catch(function () { if (b) { b.disabled = false; b.textContent = t; } if (falha) falha(); });
+        };
+        // Kit: e-mail para a pessoa e aviso para o Reginaldo pelo Brevo; o Formspree só entra se o Brevo falhar
+        if (form.classList.contains('kit-form') && fd.get('email')) {
+          fetch('/.netlify/functions/kit', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: fd.get('email'), canal: window.rnCanal, origem: fd.get('origem') || 'kit', pagina: location.pathname }) })
+            .then(function (r) { return r.json(); })
+            .then(function (j) { if (j && j.avisado) ok(); else formspree(); })
+            .catch(formspree);
+          return;
+        }
+        formspree();
+      });
+    };
+    window.rnBaixarKit = function () {
+      var a = document.createElement('a');
+      a.href = '/kit-v2.pdf'; a.download = 'Kit_de_Decisao_Reginaldo_Negocia.pdf';
+      document.body.appendChild(a); a.click(); a.remove();
+    };
+    // WhatsApp: toda conversa chega dizendo de onde a pessoa veio e em qual página estava
+    document.addEventListener('DOMContentLoaded', function () {
+      var pag = location.pathname.replace(/^\/+|\.html$/g, '').replace(/^index$/, '') || 'inicio';
+      document.querySelectorAll('a[href*="wa.me/5511947909315"]').forEach(function (a) {
+        try {
+          var t = new URL(a.href).searchParams.get('text') || 'Olá, Reginaldo. Vim pelo site e quero conversar.';
+          if (t.indexOf('[origem:') < 0) t += ' [origem: ' + (window.rnCanal || 'direto') + ' · ' + pag + ']';
+          a.href = 'https://wa.me/5511947909315?text=' + encodeURIComponent(t);
+        } catch (e) {}
+      });
+    });
+    // Menu do celular
+    document.addEventListener('DOMContentLoaded', function () {
+      var b = document.querySelector('.mobile-menu-btn'), l = document.querySelector('.nav-links');
+      if (!b || !l) return;
+      b.setAttribute('aria-label', 'Menu');
+      b.addEventListener('click', function () { var o = l.classList.toggle('open'); b.textContent = o ? '✕' : '☰'; });
+      l.addEventListener('click', function (e) { if (e.target.tagName === 'A') { l.classList.remove('open'); b.textContent = '☰'; } });
+    });
+  </script>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="logo">Reginaldo <span>Negocia</span></a>
+    <ul class="nav-links">
+      <li><a href="/">Início</a></li>
+      <li><a href="/arena.html">Arena</a></li>
+      <li><a href="/batna-zopa.html">BATNA/ZOPA</a></li>
+      <li><a href="/prep-ia.html">Prep Estratégico</a></li>
+      <li><a href="/kit.html">Kit Gratuito</a></li>
+      <li><a href="/para-empresas.html">Para empresas</a></li>
+      <li><a href="/sobre.html">Sobre</a></li>
+      <li><a href="/contato.html" class="highlight">Contato</a></li>
+    </ul>
+    <button class="mobile-menu-btn">☰</button>
+  </nav>
+
+  <div class="page-header">
+    <p class="page-eyebrow">Revisão de contratos · empresas médias</p>
+    <h1 class="page-title">Seu fornecedor já mandou o reajuste.<br><em>Você vai pagar sem abrir o contrato?</em></h1>
+    <p class="page-desc">Em 15 minutos, eu abro 1 contrato seu com você e mostro onde o dinheiro está escapando: reajuste sem conta aberta, cláusula que só protege o fornecedor, preço que ninguém cota há anos. Sem custo e sem compromisso de contratar.</p>
+  </div>
+
+  <div class="ct-wrap">
+    <div class="ct-side">
+      <h2>Contrato entre empresas não se corrige sozinho.</h2>
+      <p>Com a troca do PIS e da Cofins pela CBS, todo fornecedor vai ter um motivo pronto para pedir reajuste. Vale o que está assinado, e quem pede reajuste tem que mostrar a conta. Quem abre o contrato antes negocia com tempo. Quem abre depois paga com pressa.</p>
+      <p>A data de início da cobrança ainda está em discussão, então o ponto não é o calendário. O ponto é o seu contrato: o que ele permite, o que ele trava e quanto ele custa por mês.</p>
+      <ul class="ct-steps">
+        <li><b>1.</b> Você responde 5 perguntas. Leva 1 minuto.</li>
+        <li><b>2.</b> Escolhe o melhor horário para a conversa.</li>
+        <li><b>3.</b> Traz 1 contrato que pesa no caixa, ou só o nome do fornecedor que mais te preocupa.</li>
+      </ul>
+      <div class="ct-box">
+        <h4>Quem abre o contrato com você</h4>
+        <p>Reginaldo D'Elboux Lourenço. 19 anos em Compras, mais de R$ 2 bilhões negociados, sempre do lado de quem decide a contratação.</p>
+      </div>
+      <div class="ct-box">
+        <h4>Para quem é</h4>
+        <p>Dono, sócio ou financeiro de empresa média, com contratos recorrentes de fornecedores e ninguém olhando negociação de forma contínua.</p>
+      </div>
+      <div class="ct-box">
+        <h4>Para quem não é</h4>
+        <p>Quem procura parecer jurídico ou tributário, ou quer garantia de economia. Isso eu não vendo. A conversa é comercial: contrato, preço, cláusula e negociação.</p>
+      </div>
+    </div>
+
+    <div>
+      <form class="ct-form" id="ct-form" action="https://formspree.io/f/xbdwnjav" method="POST">
+        <input type="hidden" name="_subject" value="[Contrato 15 min] Nova resposta">
+        <input type="hidden" name="origem" value="contrato_page">
+        <h3>Abrir 1 contrato em 15 minutos</h3>
+        <p class="sub">5 perguntas rápidas e você escolhe o horário.</p>
+        <div class="ct-row">
+          <input type="text" name="nome" placeholder="Seu nome" required maxlength="80">
+          <input type="text" name="empresa" placeholder="Empresa" required maxlength="100">
+        </div>
+        <div class="ct-row">
+          <input type="tel" name="whatsapp" placeholder="WhatsApp com DDD" required maxlength="20">
+          <input type="email" name="email" placeholder="E-mail" required maxlength="120">
+        </div>
+        <p class="ct-q"><span>1</span>Qual é o setor da empresa?</p>
+        <div class="ct-opts"><label><input type="radio" name="setor" value="Indústria" required><span>Indústria</span></label><label><input type="radio" name="setor" value="Logística e transporte" required><span>Logística e transporte</span></label><label><input type="radio" name="setor" value="Construção" required><span>Construção</span></label><label><input type="radio" name="setor" value="Comércio" required><span>Comércio</span></label><label><input type="radio" name="setor" value="Serviços" required><span>Serviços</span></label><label><input type="radio" name="setor" value="Outro" required><span>Outro</span></label></div>
+        <p class="ct-q"><span>2</span>Quantos contratos de fornecedores pesam todo mês?</p>
+        <div class="ct-opts"><label><input type="radio" name="contratos" value="Até 2" required><span>Até 2</span></label><label><input type="radio" name="contratos" value="De 3 a 5" required><span>De 3 a 5</span></label><label><input type="radio" name="contratos" value="Mais de 5" required><span>Mais de 5</span></label></div>
+        <p class="ct-q"><span>3</span>Algum fornecedor já pediu reajuste citando a CBS?</p>
+        <div class="ct-opts"><label><input type="radio" name="reajuste" value="Sim" required><span>Sim</span></label><label><input type="radio" name="reajuste" value="Ainda não" required><span>Ainda não</span></label><label><input type="radio" name="reajuste" value="Não sei" required><span>Não sei</span></label></div>
+        <p class="ct-q"><span>4</span>Quem decide contratar uma revisão?</p>
+        <div class="ct-opts"><label><input type="radio" name="decide" value="Eu" required><span>Eu</span></label><label><input type="radio" name="decide" value="Meu sócio" required><span>Meu sócio</span></label><label><input type="radio" name="decide" value="O financeiro" required><span>O financeiro</span></label><label><input type="radio" name="decide" value="Outra pessoa" required><span>Outra pessoa</span></label></div>
+        <p class="ct-q"><span>5</span>Quanto somam por mês os principais contratos?</p>
+        <div class="ct-opts"><label><input type="radio" name="faixa" value="Até R$ 20 mil" required><span>Até R$ 20 mil</span></label><label><input type="radio" name="faixa" value="De R$ 20 mil a R$ 80 mil" required><span>De R$ 20 mil a R$ 80 mil</span></label><label><input type="radio" name="faixa" value="Acima de R$ 80 mil" required><span>Acima de R$ 80 mil</span></label><label><input type="radio" name="faixa" value="Prefiro falar na conversa" required><span>Prefiro falar na conversa</span></label></div>
+        <div class="checkbox-group">
+          <input type="checkbox" id="lgpd" name="lgpd_consent" required>
+          <label for="lgpd">Concordo em ser contatado sobre esta conversa por WhatsApp e e-mail. Li e aceito a <a href="/privacidade.html">Política de Privacidade</a>.</label>
+        </div>
+        <button type="submit" class="btn btn-primary" id="ct-btn">Quero escolher o horário</button>
+        <p class="ct-erro" id="ct-erro">Não consegui enviar agora. Tente de novo ou me chame no WhatsApp.</p>
+      </form>
+
+      <div class="ct-ok" id="ct-ok-agenda">
+        <h3>Pronto. Agora escolha o horário.</h3>
+        <p>Pelas suas respostas, a conversa faz sentido. Toque no botão: o WhatsApp abre com a palavra CONTRATO e suas respostas já preenchidas, e por lá você escolhe o horário. Traga 1 contrato que pesa no caixa, ou só o nome do fornecedor que mais te preocupa.</p>
+        <a href="#" class="btn btn-primary" id="ct-agenda" target="_blank" rel="noopener">Escolher o horário no WhatsApp</a>
+      </div>
+      <div class="ct-ok" id="ct-ok-triagem">
+        <h3>Recebi suas respostas.</h3>
+        <p>Eu mesmo vou olhar e te chamo no WhatsApp em até 1 dia útil, para ver se a conversa faz sentido para a sua empresa agora.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="logo">Reginaldo <span>Negocia</span></a>
+        <p>Presença, leitura e posicionamento na prática. Para quem precisa decidir, vender, comprar e negociar com mais controle.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Ferramentas</h4>
+        <ul>
+          <li><a href="/arena.html">Arena do Negociador</a></li>
+          <li><a href="/batna-zopa.html">Calculadora BATNA/ZOPA</a></li>
+          <li><a href="/prep-ia.html">Prep Estratégico</a></li>
+          <li><a href="/kit.html">Kit de Decisão</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="/para-empresas.html">Para empresas</a></li>
+          <li><a href="/sobre.html">Sobre</a></li>
+          <li><a href="/contato.html">Contato</a></li>
+          <li><a href="/privacidade.html">Privacidade</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Conecte-se</h4>
+        <ul>
+          <li><a href="https://instagram.com/reginaldonegocia" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/in/reginaldonegocia" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://youtube.com/@reginaldonegocia" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://wa.me/5511947909315" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Reginaldo Negocia. Todos os direitos reservados.</p>
+      <div class="footer-social">
+        <a href="https://instagram.com/reginaldonegocia" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/in/reginaldonegocia" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://youtube.com/@reginaldonegocia" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Link da agenda. Enquanto a agenda online não existir, a pessoa marca pelo WhatsApp.
+    var AGENDA_URL = '';
+    var WHATS = 'https://wa.me/5511947909315?text=' + encodeURIComponent('CONTRATO: respondi as 5 perguntas do site e quero marcar a conversa de 15 minutos.');
+    var form = document.getElementById('ct-form');
+    function qualifica(fd) {
+      return fd.get('decide') !== 'Outra pessoa' && fd.get('contratos') !== 'Até 2' && fd.get('faixa') !== 'Até R$ 20 mil';
+    }
+    function zapComRespostas(fd) {
+      var nome = String(fd.get('nome') || '').trim(), empresa = String(fd.get('empresa') || '').trim();
+      var msg = 'CONTRATO\nReginaldo, tudo bem? Sou ' + (nome.split(' ')[0] || nome) + ', da ' + empresa +
+        '. Respondi as 5 perguntas na página e quero escolher o horário para abrir 1 contrato em 15 minutos.\n\n' +
+        'Setor: ' + fd.get('setor') + '\nContratos que pesam por mês: ' + fd.get('contratos') +
+        '\nFornecedor já pediu reajuste citando a CBS: ' + fd.get('reajuste') + '\nQuem decide: ' + fd.get('decide') +
+        '\nSoma mensal dos principais contratos: ' + fd.get('faixa');
+      return 'https://wa.me/5511947909315?text=' + encodeURIComponent(msg);
+    }
+    var ultimoFd = null;
+    function mostra(ok) {
+      form.style.display = 'none';
+      if (ok) {
+        document.getElementById('ct-agenda').href = AGENDA_URL || (ultimoFd ? zapComRespostas(ultimoFd) : WHATS);
+        document.getElementById('ct-ok-agenda').classList.add('active');
+      } else {
+        document.getElementById('ct-ok-triagem').classList.add('active');
+      }
+      window.scrollTo({ top: form.parentNode.offsetTop - 80, behavior: 'smooth' });
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var b = document.getElementById('ct-btn'), fd = new FormData(form), ok = qualifica(fd);
+      ultimoFd = fd;
+      b.disabled = true; b.textContent = 'Enviando...';
+      var dados = {}; fd.forEach(function (v, k) { dados[k] = v; });
+      dados.canal = window.rnCanal || 'direto'; dados.qualificado = ok;
+      var falha = function () {
+        fd.set('canal', dados.canal); fd.set('qualificado', ok ? 'sim' : 'triagem');
+        fetch(form.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
+          .then(function (r) { if (!r.ok) throw r; mostra(ok); })
+          .catch(function () { b.disabled = false; b.textContent = 'Quero escolher o horário'; document.getElementById('ct-erro').style.display = 'block'; });
+      };
+      fetch('/.netlify/functions/contrato', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (j && j.avisado) mostra(ok); else falha(); })
+        .catch(falha);
+    });
+  </script>
+</body>
+</html>
