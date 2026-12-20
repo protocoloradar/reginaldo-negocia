@@ -1,0 +1,75 @@
+// Conversa de 15 minutos (página /contrato). Usa as mesmas variáveis da função do Kit:
+//   BREVO_API_KEY, BREVO_SENDER_EMAIL (obrigatórias)
+//   BREVO_LIST_CONTRATO_ID  número da lista "Contrato 15 min" no Brevo (opcional; é ela que dispara a sequência de e-mails)
+//   AGENDA_URL              link da agenda online (opcional; sem ele, a pessoa marca pelo WhatsApp)
+// Sem a chave ou sem o remetente, a função devolve avisado=false e a página cai no Formspree.
+const json = (code, body) => ({ statusCode: code, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+const esc = (t) => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const cut = (t, n) => String(t == null ? '' : t).trim().slice(0, n);
+const WHATS = 'https://wa.me/5511947909315?text=' + encodeURIComponent('CONTRATO: respondi as 5 perguntas do site e quero marcar a conversa de 15 minutos.');
+
+exports.handler = async (event) => {
+  if (event.httpMethod !== 'POST') return json(405, { ok: false });
+  const key = process.env.BREVO_API_KEY, sender = process.env.BREVO_SENDER_EMAIL;
+  if (!key || !sender) return json(200, { ok: false, avisado: false, motivo: 'brevo nao configurado' });
+  let d;
+  try { d = JSON.parse(event.body || '{}'); } catch (e) { return json(400, { ok: false }); }
+  const email = cut(d.email, 120).toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(400, { ok: false });
+  const r = {
+    nome: cut(d.nome, 80), empresa: cut(d.empresa, 100), whatsapp: cut(d.whatsapp, 20),
+    setor: cut(d.setor, 40), contratos: cut(d.contratos, 20), reajuste: cut(d.reajuste, 20),
+    decide: cut(d.decide, 30), faixa: cut(d.faixa, 40), canal: cut(d.canal || 'direto', 80),
+  };
+  const qualificado = r.decide !== 'Outra pessoa' && r.contratos !== 'Até 2' && r.faixa !== 'Até R$ 20 mil';
+  const primeiro = r.nome.split(' ')[0] || '';
+  const agenda = process.env.AGENDA_URL || WHATS;
+  const h = { 'api-key': key, 'Content-Type': 'application/json', Accept: 'application/json' };
+
+  const contato = { email, updateEnabled: true, attributes: { FIRSTNAME: primeiro } };
+  // Só quem passou na qualificação entra na lista que dispara a sequência. Triagem recebe retorno humano.
+  if (qualificado && process.env.BREVO_LIST_CONTRATO_ID) contato.listIds = [Number(process.env.BREVO_LIST_CONTRATO_ID)];
+  try { await fetch('https://api.brevo.com/v3/contacts', { method: 'POST', headers: h, body: JSON.stringify(contato) }); } catch (e) {}
+
+  const botao = (href, txt) => `<p><a href="${href}" style="display:inline-block;background:#C9A84C;color:#091D39;padding:12px 22px;text-decoration:none;font-weight:bold">${txt}</a></p>`;
+  const corpo = qualificado
+    ? `<p>${esc(primeiro)}, tudo bem?</p>
+<p>Recebi suas respostas. Pelo que você me contou, a conversa faz sentido.</p>
+<p>Se ainda não marcou, é por aqui:</p>${botao(agenda, 'Marcar os 15 minutos no WhatsApp')}
+<p>Traga 1 contrato que pesa no caixa, ou só o nome do fornecedor que mais te preocupa. Em 15 minutos a gente abre esse contrato e você vê onde o dinheiro está escapando.</p>
+<p>Reginaldo D'Elboux Lourenço<br>19 anos em Compras · Reginaldo Negocia</p>`
+    : `<p>${esc(primeiro)}, tudo bem?</p>
+<p>Recebi suas respostas. Eu mesmo vou olhar e te chamo no WhatsApp em até 1 dia útil, para ver se a conversa faz sentido para a sua empresa agora.</p>
+<p>Reginaldo D'Elboux Lourenço<br>19 anos em Compras · Reginaldo Negocia</p>`;
+  let enviado = false, avisado = false;
+  try {
+    const x = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: h, body: JSON.stringify({
+      sender: { email: sender, name: 'Reginaldo Negocia' },
+      replyTo: { email: process.env.BREVO_REPLY_TO || 'reginaldonegocia@gmail.com', name: 'Reginaldo Negocia' },
+      to: [{ email, name: r.nome || undefined }],
+      subject: qualificado ? 'Sua conversa de 15 minutos: escolha o horário' : 'Recebi suas respostas',
+      htmlContent: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#1a1a1a;max-width:560px">${corpo}</div>`,
+    }) });
+    enviado = x.ok;
+  } catch (e) {}
+
+  const linhas = [['Nome', r.nome], ['Empresa', r.empresa], ['WhatsApp', r.whatsapp], ['E-mail', email], ['Setor', r.setor],
+    ['Contratos que pesam', r.contratos], ['Reajuste citando a CBS', r.reajuste], ['Quem decide', r.decide],
+    ['Soma mensal', r.faixa], ['Origem da visita', r.canal]].map(([k, v]) => `${k}: <b>${esc(v)}</b>`).join('<br>');
+  const zap = r.whatsapp.replace(/\D/g, '');
+  try {
+    const y = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: h, body: JSON.stringify({
+      sender: { email: sender, name: 'Site Reginaldo Negocia' },
+      replyTo: { email },
+      to: [{ email: process.env.BREVO_NOTIFY_TO || 'reginaldonegocia@gmail.com' }],
+      subject: `[Contrato 15 min] ${qualificado ? 'QUALIFICADO' : 'TRIAGEM'} · ${r.empresa || r.nome}`,
+      htmlContent: `<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.7">
+<p><strong>${qualificado ? 'Qualificado: recebeu o link da agenda.' : 'Triagem: prometido retorno seu pelo WhatsApp em até 1 dia útil.'}</strong></p>
+<p>${linhas}</p>
+${zap ? `<p><a href="https://wa.me/${zap.length <= 11 ? '55' + zap : zap}">Abrir conversa no WhatsApp</a></p>` : ''}
+<p>E-mail de confirmação enviado para a pessoa: ${enviado ? 'sim' : 'não'}</p></div>`,
+    }) });
+    avisado = y.ok;
+  } catch (e) {}
+  return json(200, { ok: enviado || avisado, enviado, avisado, qualificado });
+};
