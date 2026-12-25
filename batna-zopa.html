@@ -763,7 +763,7 @@
       const re = document.getElementById('recomendacao'); re.textContent = rec; re.style.color = cor;
 
       const vals = [zMin, zMax, alvo, batna].filter(x => x > 0);
-      const minVal = Math.min(...vals), maxVal = Math.max(...vals), tot = (maxVal - minVal) || 1;
+      const pad = (Math.max(...vals) - Math.min(...vals)) * 0.15 || 1; const minVal = Math.min(...vals) - pad, maxVal = Math.max(...vals) + pad, tot = (maxVal - minVal) || 1;
       let h = '';
       if (temZopa) h += `<div class="zopa-zone" style="left:${((zMin - minVal) / tot) * 100}%;width:${((zMax - zMin) / tot) * 100}%;"></div>`;
       [{ v: seuLimite, l: 'Seu limite' }, { v: limiteDeles, l: 'Limite deles' }, { v: alvo, l: 'Seu alvo' }, { v: batna, l: 'Sua BATNA' }].forEach(m => {
