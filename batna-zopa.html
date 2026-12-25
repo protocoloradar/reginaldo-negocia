@@ -324,7 +324,7 @@
 
     .zopa-track {
       position: relative;
-      height: 40px;
+      height: 76px;
       background: linear-gradient(to right, 
         rgba(201, 76, 76, 0.2) 0%, 
         rgba(201, 168, 76, 0.3) 50%, 
@@ -768,8 +768,8 @@
       const pad = (Math.max(...vals) - Math.min(...vals)) * 0.15 || 1; const minVal = Math.min(...vals) - pad, maxVal = Math.max(...vals) + pad, tot = (maxVal - minVal) || 1;
       let h = '';
       if (temZopa) h += `<div class="zopa-zone" style="left:${((zMin - minVal) / tot) * 100}%;width:${((zMax - zMin) / tot) * 100}%;"></div>`;
-      [{ v: seuLimite, l: 'Seu limite' }, { v: limiteDeles, l: 'Limite deles' }, { v: alvo, l: 'Seu alvo' }, { v: batna, l: 'Sua BATNA' }].forEach(m => {
-        if (m.v > 0) h += `<div class="zopa-marker" style="left:${((m.v - minVal) / tot) * 100}%;">${m.l}<br>${formatCurrency(m.v)}</div>`;
+      [{ v: seuLimite, l: 'Seu limite' }, { v: limiteDeles, l: 'Limite deles' }, { v: alvo, l: 'Seu alvo' }, { v: batna, l: 'Sua BATNA' }].filter(m => m.v > 0).sort((x, y) => x.v - y.v).forEach((m, k) => {
+        h += `<div class="zopa-marker" style="left:${((m.v - minVal) / tot) * 100}%;top:${k % 2 ? 38 : 4}px;">${m.l}<br>${formatCurrency(m.v)}</div>`;
       });
       document.getElementById('zopa-track').innerHTML = h;
 
