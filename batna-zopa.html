@@ -228,7 +228,7 @@
     }
 
     .form-group input::placeholder {
-      color: var(--text-muted);
+      color: var(--text-secondary);
       font-size: 0.85rem;
     }
 
@@ -345,7 +345,7 @@
       position: absolute;
       top: -8px;
       transform: translateX(-50%);
-      font-size: 0.6rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
       white-space: nowrap;
     }
@@ -562,7 +562,7 @@
       l.addEventListener('click', function (e) { if (e.target.tagName === 'A') { l.classList.remove('open'); b.textContent = '☰'; } });
     });
   </script>
-<style id="rn-ajustes-2512">h1,h2,h3,h4{text-wrap:balance}p,li,.hint{text-wrap:pretty}.hero-eyebrow,.hero-content h1,.hero-subtitle,.hero-cta,.scroll-indicator{opacity:1!important;transform:none!important;animation:none!important}.pe-cta-topo{margin:1.6rem 0 0}</style>
+<style id="rn-ajustes-2512">h1,h2,h3,h4{text-wrap:balance}p,li,.hint{text-wrap:pretty}.hero-eyebrow,.hero-content h1,.hero-subtitle,.hero-cta,.scroll-indicator{opacity:1!important;transform:none!important;animation:none!important}.pe-cta-topo{margin:1.6rem 0 0}input::placeholder,textarea::placeholder{color:var(--text-secondary)!important}.zopa-marker{color:var(--text-primary)!important}</style>
 <style>#modo{width:100%;padding:.8rem 1rem;background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.25);color:var(--text-primary);font-family:inherit;font-size:.95rem}#modo option{color:#091D39}</style>
 </head>
 <body>
@@ -584,7 +584,7 @@
 
   <div class="page-header">
     <p class="page-eyebrow">⚖️ Calculadora BATNA/ZOPA</p>
-    <h1 class="page-title">Mapeie seu <em>poder de barganha</em> antes de negociar.</h1>
+    <h1 class="page-title">Mapeie seu <em>poder de barganha</em> antes de&nbsp;negociar.</h1>
     <p class="page-desc">Quem conhece seus limites antes da conversa não precisa descobri-los durante ela.</p>
   </div>
 
@@ -732,6 +732,8 @@
       document.getElementById('lbl-limite').textContent = v ? 'Seu limite (o mínimo que você aceita)' : 'Seu limite (o máximo que você paga)';
       document.getElementById('hint-limite').textContent = v ? 'Abaixo disso, é melhor não fechar.' : 'Acima disso, é melhor não fechar.';
       document.getElementById('lbl-deles').textContent = v ? 'Limite deles (o máximo que pagariam)' : 'Limite deles (o mínimo que aceitariam)';
+      const ex = v ? ['150000', '120000', '110000', '180000'] : ['100000', '130000', '140000', '90000'];
+      ['seu-alvo', 'seu-limite', 'seu-batna', 'limite-deles'].forEach((id, i) => { document.getElementById(id).placeholder = 'Ex: ' + ex[i]; });
     }
 
     function calcular() {
@@ -787,7 +789,7 @@
           const alvoForaDoSeuLado = vender ? alvo < seuLimite : alvo > seuLimite;
           const alvoAlemDeles = vender ? alvo > limiteDeles : alvo < limiteDeles;
           if (alvoForaDoSeuLado) a += `<p><strong>O seu alvo está pior que o seu limite.</strong> Revise: o alvo é o valor ideal, o limite é o pior que você aceita.</p>`;
-          else if (alvoAlemDeles) a += `<p>O seu alvo (${formatCurrency(alvo)}) passa do limite estimado deles. Pode abrir nele, mas espere contraproposta e saiba até onde descer.</p>`;
+          else if (alvoAlemDeles) a += `<p>O seu alvo (${formatCurrency(alvo)}) passa do limite estimado deles. Pode abrir nele, mas espere contraproposta e saiba até onde ${vender ? 'descer' : 'subir'}.</p>`;
           else a += `<p>O seu alvo (${formatCurrency(alvo)}) está dentro da zona. Abra nele e deixe a concessão sair de você devagar, em troca de algo.</p>`;
         }
       }
