@@ -37,8 +37,8 @@
       --ouro-dark: #A68A3C;
       --noir: #0A0A0A;
       --text-primary: #F0F2F5;
-      --text-secondary: rgba(240, 242, 245, 0.65);
-      --text-muted: rgba(240, 242, 245, 0.4);
+      --text-secondary: rgba(240, 242, 245, 0.75);
+      --text-muted: rgba(240, 242, 245, 0.55);
       --border: rgba(201, 168, 76, 0.15);
       --border-hover: rgba(201, 168, 76, 0.4);
       --glass: rgba(11, 29, 46, 0.85);
@@ -490,6 +490,7 @@
       l.addEventListener('click', function (e) { if (e.target.tagName === 'A') { l.classList.remove('open'); b.textContent = '☰'; } });
     });
   </script>
+<style id="rn-ajustes-2512">h1,h2,h3,h4{text-wrap:balance}p,li,.hint{text-wrap:pretty}.hero-eyebrow,.hero-content h1,.hero-subtitle,.hero-cta,.scroll-indicator{opacity:1!important;transform:none!important;animation:none!important}.pe-cta-topo{margin:1.6rem 0 0}input::placeholder,textarea::placeholder{color:var(--text-secondary)!important}.zopa-marker{color:var(--text-primary)!important}</style>
 </head>
 <body>
 
@@ -510,14 +511,14 @@
 
   <div class="page-header">
     <p class="page-eyebrow">🧠 Prep Estratégico</p>
-    <h1 class="page-title">Descreva sua negociação.<br>Receba um <em>roteiro estratégico</em> personalizado.</h1>
+    <h1 class="page-title">Descreva sua negociação.<br>Receba um <em>roteiro&nbsp;estratégico</em>&nbsp;personalizado.</h1>
     <p class="page-desc">Abertura, concessões calculadas, perguntas-chave e fechamento — tudo pensado para o seu cenário específico.</p>
   </div>
 
   <div class="prep-container">
     <div class="prep-intro">
       <h3>Como funciona</h3>
-      <p>Você descreve sua negociação em 4 campos. Em menos de um minuto, o Prep monta o roteiro com o meu método: leitura do outro lado, abertura recomendada, concessões calculadas, perguntas que deslocam o poder e opções de fechamento. O roteiro aparece aqui na tela, pronto para copiar ou salvar em PDF.</p>
+      <p>Você descreve sua negociação em 4 campos e deixa o seu e-mail. Em menos de um minuto, o Prep monta o roteiro com o meu método: leitura do outro lado, abertura recomendada, concessões calculadas, perguntas que deslocam o poder e opções de fechamento. O roteiro aparece aqui na tela, pronto para copiar ou salvar em PDF.</p>
     </div>
 
     <div class="form-card" id="form-container">
@@ -566,7 +567,7 @@
         </div>
 
         <p class="aviso-ia">O roteiro é gerado por inteligência artificial (Claude, da Anthropic) só a partir do que você descrever. Evite colocar nomes de empresas e pessoas.</p>
-        <p class="aviso-ia">Valores de mercado são estimados pela IA quando você não informa números. Confira os valores reais antes de usar o roteiro na mesa.</p>
+        <p class="aviso-ia">Valores de mercado são estimados pela IA quando você não informa números. Confira os valores reais antes de usar o roteiro na negociação.</p>
         <button type="submit" class="btn btn-primary submit-btn">Gerar Roteiro Estratégico →</button>
       </form>
     </div>
@@ -627,7 +628,7 @@
         <h4>Conecte-se</h4>
         <ul>
           <li><a href="https://instagram.com/reginaldonegocia" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.linkedin.com/in/reginaldodelboux" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.linkedin.com/in/reginaldonegocia" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a href="https://youtube.com/@reginaldonegocia" target="_blank" rel="noopener">YouTube</a></li>
           <li><a href="https://wa.me/5511947909315" target="_blank" rel="noopener">WhatsApp</a></li>
         </ul>
@@ -637,7 +638,7 @@
       <p>© 2026 Reginaldo Negocia. Todos os direitos reservados.</p>
       <div class="footer-social">
         <a href="https://instagram.com/reginaldonegocia" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.linkedin.com/in/reginaldodelboux" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/reginaldonegocia" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://youtube.com/@reginaldonegocia" target="_blank" rel="noopener">YouTube</a>
       </div>
     </div>
@@ -698,7 +699,7 @@
         status.classList.remove('carregando');
         status.textContent = 'Pronto';
         acoes.classList.add('active'); cta.classList.add('active');
-        nota.textContent = (emailEnviado ? 'Enviamos uma cópia para o seu e-mail. ' : '') + 'Roteiro gerado por IA a partir do que você descreveu. Use como preparação: a decisão na mesa é sua.';
+        nota.textContent = (emailEnviado ? 'Enviamos uma cópia para o seu e-mail. ' : '') + 'Roteiro gerado por IA a partir do que você descreveu. Use como preparação: a decisão é sua.';
       }
 
       form.addEventListener('submit', function (e) {

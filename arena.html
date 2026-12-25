@@ -37,8 +37,8 @@
       --ouro-dark: #A68A3C;
       --noir: #0A0A0A;
       --text-primary: #F0F2F5;
-      --text-secondary: rgba(240, 242, 245, 0.65);
-      --text-muted: rgba(240, 242, 245, 0.4);
+      --text-secondary: rgba(240, 242, 245, 0.75);
+      --text-muted: rgba(240, 242, 245, 0.55);
       --border: rgba(201, 168, 76, 0.15);
       --border-hover: rgba(201, 168, 76, 0.4);
       --glass: rgba(11, 29, 46, 0.85);
@@ -576,6 +576,7 @@
       l.addEventListener('click', function (e) { if (e.target.tagName === 'A') { l.classList.remove('open'); b.textContent = '☰'; } });
     });
   </script>
+<style id="rn-ajustes-2512">h1,h2,h3,h4{text-wrap:balance}p,li,.hint{text-wrap:pretty}.hero-eyebrow,.hero-content h1,.hero-subtitle,.hero-cta,.scroll-indicator{opacity:1!important;transform:none!important;animation:none!important}.pe-cta-topo{margin:1.6rem 0 0}input::placeholder,textarea::placeholder{color:var(--text-secondary)!important}.zopa-marker{color:var(--text-primary)!important}</style>
 </head>
 <body>
 
@@ -596,7 +597,7 @@
 
   <div class="page-header">
     <p class="page-eyebrow">⚔️ Arena do Negociador</p>
-    <h1 class="page-title">10 cenários reais.<br>Teste sua <em>tomada de decisão</em> sob pressão.</h1>
+    <h1 class="page-title">10 cenários reais.<br>Teste sua <em>tomada de decisão</em> sob&nbsp;pressão.</h1>
     <p class="page-desc">Cada escolha revela seu padrão. Não existe nota boa ou ruim — existe consciência do jogo.</p>
   </div>
 
@@ -632,7 +633,7 @@
         <h4>Conecte-se</h4>
         <ul>
           <li><a href="https://instagram.com/reginaldonegocia" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.linkedin.com/in/reginaldodelboux" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.linkedin.com/in/reginaldonegocia" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a href="https://youtube.com/@reginaldonegocia" target="_blank" rel="noopener">YouTube</a></li>
           <li><a href="https://wa.me/5511947909315" target="_blank" rel="noopener">WhatsApp</a></li>
         </ul>
@@ -642,7 +643,7 @@
       <p>© 2026 Reginaldo Negocia. Todos os direitos reservados.</p>
       <div class="footer-social">
         <a href="https://instagram.com/reginaldonegocia" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.linkedin.com/in/reginaldodelboux" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/reginaldonegocia" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://youtube.com/@reginaldonegocia" target="_blank" rel="noopener">YouTube</a>
       </div>
     </div>
@@ -678,7 +679,7 @@
       },
       {
         scenario: "O silêncio",
-        text: "Na mesa, o outro lado fica em silêncio por 12 segundos depois da sua proposta.",
+        text: "Na reunião, o outro lado fica em silêncio por 12 segundos depois da sua proposta.",
         context: "Você acabou de apresentar sua contraproposta em uma negociação salarial.",
         options: [
           { letter: "A", text: "Quebra o silêncio com uma concessão para facilitar", points: 0 },
@@ -713,7 +714,7 @@
           { letter: "D", text: "Distribui material para todos igualmente", points: 0 }
         ],
         correct: 1,
-        explanation: "A hierarquia real de uma mesa raramente é anunciada. Quem os outros olham quando há pausa ou tensão é quem realmente decide."
+        explanation: "A hierarquia real de uma reunião raramente é anunciada. Quem os outros olham quando há pausa ou tensão é quem realmente decide."
       },
       {
         scenario: "Prazo de pagamento",
@@ -917,7 +918,7 @@
 
       if (percentage >= 80) {
         level = "Negociador de Elite";
-        title = "Você lê o jogo antes de entrar na mesa.";
+        title = "Você lê o jogo antes de entrar na sala.";
         desc = "Sua postura é de quem observa antes de reagir. Você entende que negociação é leitura, não discurso. Isso é raro.";
       } else if (percentage >= 50) {
         level = "Negociador em Formação";
@@ -941,8 +942,8 @@
             <a href="/kit.html" class="btn btn-outline">Baixar Kit Gratuito</a>
           </div>
           <div class="ponte">
-            <p>Esses padrões custam caro quando se repetem num time inteiro. Na Mesa In Company, eu sento do outro lado do seu vendedor e mostro onde o poder vazou.</p>
-            <a href="/para-empresas.html#mesa-real" class="btn btn-primary">Levar a Mesa In Company para o meu time</a>
+            <p>Esses padrões custam caro quando se repetem num time inteiro. Numa palestra para o seu time, eu mostro o que o outro lado enxerga e onde o poder vaza.</p>
+            <a href="/para-empresas.html#palestras" class="btn btn-primary">Levar uma palestra para o meu time</a>
           </div>
         </div>
       `;
