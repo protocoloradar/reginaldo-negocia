@@ -37,8 +37,8 @@
       --ouro-dark: #A68A3C;
       --noir: #0A0A0A;
       --text-primary: #F0F2F5;
-      --text-secondary: rgba(240, 242, 245, 0.65);
-      --text-muted: rgba(240, 242, 245, 0.4);
+      --text-secondary: rgba(240, 242, 245, 0.75);
+      --text-muted: rgba(240, 242, 245, 0.55);
       --border: rgba(201, 168, 76, 0.15);
       --border-hover: rgba(201, 168, 76, 0.4);
       --glass: rgba(11, 29, 46, 0.85);
@@ -169,7 +169,7 @@
       padding: 0 4%;
     }
 
-    .contact-options {
+    .contact-options { margin-top: 2.5rem;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.5rem;
@@ -472,6 +472,7 @@
       l.addEventListener('click', function (e) { if (e.target.tagName === 'A') { l.classList.remove('open'); b.textContent = '☰'; } });
     });
   </script>
+<style id="rn-ajustes-2512">h1,h2,h3,h4{text-wrap:balance}p,li,.hint{text-wrap:pretty}.hero-eyebrow,.hero-content h1,.hero-subtitle,.hero-cta,.scroll-indicator{opacity:1!important;transform:none!important;animation:none!important}.pe-cta-topo{margin:1.6rem 0 0}</style>
 </head>
 <body>
 
@@ -497,24 +498,6 @@
   </div>
 
   <div class="contact-container">
-    <div class="contact-options">
-      <a href="https://instagram.com/reginaldonegocia" target="_blank" rel="noopener" class="contact-option">
-        <div class="icon">📸</div>
-        <h4>Instagram</h4>
-        <p>@reginaldonegocia</p>
-      </a>
-      <a href="https://youtube.com/@reginaldonegocia" target="_blank" rel="noopener" class="contact-option">
-        <div class="icon">▶️</div>
-        <h4>YouTube</h4>
-        <p>Bastidores e aulas</p>
-      </a>
-      <a href="https://wa.me/5511947909315" target="_blank" rel="noopener" class="contact-option">
-        <div class="icon">💬</div>
-        <h4>WhatsApp</h4>
-        <p>Resposta mais rápida</p>
-      </a>
-    </div>
-
     <div class="form-card">
       <h3>Envie uma mensagem</h3>
       <p>Respondo em até 48 horas úteis.</p>
@@ -541,6 +524,8 @@
             <option value="palestra">Palestra</option>
             <option value="revisao">Revisão de contratos de fornecedores</option>
             <option value="gerente">Gerente de Compras sob demanda</option>
+            <option value="presenca">Programa Presença e Comunicação</option>
+            <option value="treinamento">Treinamento In Company</option>
             <option value="outro">Outro</option>
           </select>
         </div>
@@ -574,6 +559,24 @@
 
         <button type="submit" class="btn btn-primary submit-btn">Enviar mensagem</button>
       </form>
+    </div>
+
+    <div class="contact-options">
+      <a href="https://instagram.com/reginaldonegocia" target="_blank" rel="noopener" class="contact-option">
+        <div class="icon">📸</div>
+        <h4>Instagram</h4>
+        <p>@reginaldonegocia</p>
+      </a>
+      <a href="https://youtube.com/@reginaldonegocia" target="_blank" rel="noopener" class="contact-option">
+        <div class="icon">▶️</div>
+        <h4>YouTube</h4>
+        <p>Bastidores e aulas</p>
+      </a>
+      <a href="https://wa.me/5511947909315" target="_blank" rel="noopener" class="contact-option">
+        <div class="icon">💬</div>
+        <h4>WhatsApp</h4>
+        <p>Resposta mais rápida</p>
+      </a>
     </div>
   </div>
 
