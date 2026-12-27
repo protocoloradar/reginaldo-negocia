@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    // Quem abrir o endereço antigo (protocoloradar.github.io/reginaldo-negocia) vai para o site oficial, na mesma página
+    if (location.hostname.endsWith('github.io')) {
+      location.replace('https://reginaldonegocia.com.br' + (location.pathname.replace(/^\/reginaldo-negocia/, '') || '/') + location.search + location.hash);
+    }
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Você sabe o assunto, mas na hora de falar quem parece mais seguro leva o mérito. 4 encontros individuais ao vivo com Reginaldo D\'Elboux Lourenço.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Reginaldo Negocia">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Reginaldo Negocia | Estratégia, Leitura e Posicionamento">
+  <meta property="og:description" content="Reginaldo Negocia — Estratégia, leitura humana e posicionamento para quem precisa decidir, vender, comprar e negociar com mais controle.">
+  <meta property="og:url" content="https://reginaldonegocia.com.br/">
+  <meta property="og:image" content="https://reginaldonegocia.com.br/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Programa Presença e Comunicação · Reginaldo Negocia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --petroleo: #0B1D2E;
+      --petroleo-light: #122B42;
+      --petroleo-dark: #06121C;
+      --ouro: #C9A84C;
+      --ouro-light: #D4B76A;
+      --ouro-dark: #A68A3C;
+      --noir: #0A0A0A;
+      --noir-soft: #111111;
+      --frost: #F0F2F5;
+      --frost-warm: #E8E4DC;
+      --text-primary: #F0F2F5;
+      --text-secondary: rgba(240, 242, 245, 0.75);
+      --text-muted: rgba(240, 242, 245, 0.55);
+      --border: rgba(201, 168, 76, 0.15);
+      --border-hover: rgba(201, 168, 76, 0.4);
+      --glass: rgba(11, 29, 46, 0.85);
+      --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--petroleo);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--petroleo-dark); }
+    ::-webkit-scrollbar-thumb { background: var(--ouro-dark); border-radius: 3px; }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.2rem 4%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: transparent;
+      transition: var(--transition);
+    }
+
+    nav.scrolled {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.8rem 4%;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--ouro);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: var(--transition);
+    }
+
+    .logo span { color: var(--text-primary); font-weight: 400; }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--ouro);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--ouro); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-links .highlight {
+      border: 1px solid var(--ouro);
+      padding: 0.5rem 1.2rem;
+      color: var(--ouro);
+      border-radius: 2px;
+    }
+
+    .nav-links .highlight::after { display: none; }
+    .nav-links .highlight:hover {
+      background: var(--ouro);
+      color: var(--petroleo-dark);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--ouro);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 8rem 4% 8rem;
+    }
+
+    #particles-canvas {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 900px;
+      padding-bottom: 3rem;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: var(--ouro);
+      margin-bottom: 2rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s ease forwards 0.3s;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 1s ease forwards 0.5s;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--ouro);
+      font-weight: 500;
+    }
+
+    .hero-subtitle {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+      font-weight: 300;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 3rem;
+      line-height: 1.8;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s ease forwards 0.7s;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s ease forwards 0.9s;
+    }
+
+    .btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 1rem 2.5rem;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--ouro);
+      color: var(--petroleo-dark);
+    }
+
+    .btn-primary:hover {
+      background: var(--ouro-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(201, 168, 76, 0.2);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ouro);
+      border: 1px solid var(--ouro);
+    }
+
+    .btn-outline:hover {
+      background: var(--ouro);
+      color: var(--petroleo-dark);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1.2s;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .scroll-indicator span {
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--ouro), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    section { padding: 6rem 4%; position: relative; }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 4rem;
+    }
+
+    .section-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: var(--ouro);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      color: var(--text-primary);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--ouro);
+    }
+
+    .section-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .tools {
+      background: linear-gradient(to bottom, var(--petroleo), var(--petroleo-dark));
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .tool-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 3rem 2rem;
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+    }
+
+    .tool-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--ouro), transparent);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .tool-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-8px);
+      background: rgba(255, 255, 255, 0.04);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .tool-card:hover::before { opacity: 1; }
+
+    .tool-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .tool-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .tool-card p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .tool-tag {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 0.3rem 0.8rem;
+      border-radius: 2px;
+      background: rgba(201, 168, 76, 0.1);
+      color: var(--ouro);
+      border: 1px solid var(--border);
+    }
+
+    .tool-arrow {
+      position: absolute;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      color: var(--ouro);
+      opacity: 0;
+      transform: translateX(-10px);
+      transition: var(--transition);
+      font-size: 1.2rem;
+    }
+
+    .tool-card:hover .tool-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .about-teaser {
+      background: var(--petroleo-dark);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 400;
+      line-height: 1.3;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text h2 em {
+      font-style: italic;
+      color: var(--ouro);
+    }
+
+    .about-text p.ponte-wa { color: var(--text-primary); }
+    .about-text p.ponte-wa a { color: var(--ouro); text-decoration: underline; text-underline-offset: 3px; }
+    .about-text p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-image {
+      position: relative;
+      aspect-ratio: 4/5;
+      background: linear-gradient(135deg, var(--petroleo-light), var(--petroleo));
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .about-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--petroleo-dark), transparent 40%);
+      z-index: 1;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.9) contrast(1.05);
+    }
+
+    .kit-section {
+      background: linear-gradient(135deg, var(--petroleo) 0%, #0F1724 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kit-section::before {
+      content: '';
+      position: absolute;
+      top: -50%; right: -20%;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201, 168, 76, 0.05), transparent 70%);
+      pointer-events: none;
+    }
+
+    .kit-container {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .kit-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--ouro);
+      border: 1px solid var(--border);
+      padding: 0.4rem 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .kit-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      margin-bottom: 1rem;
+    }
+
+    .kit-section h2 em {
+      font-style: italic;
+      color: var(--ouro);
+    }
+
+    .kit-section > .kit-container > p {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+
+    .kit-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .kit-form input[type="email"] {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      padding: 1rem 1.5rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--text-primary);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .kit-form input[type="email"]::placeholder {
+      color: var(--text-muted);
+    }
+
+    .kit-form input[type="email"]:focus {
+      border-color: var(--ouro);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .kit-form .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      text-align: left;
+      padding: 0.5rem 0;
+    }
+
+    .kit-form input[type="checkbox"] {
+      width: 16px; height: 16px;
+      margin-top: 2px;
+      accent-color: var(--ouro);
+      cursor: pointer;
+    }
+
+    .kit-form .checkbox-group label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      cursor: pointer;
+    }
+
+    .kit-form .checkbox-group label a {
+      color: var(--ouro);
+      text-decoration: underline;
+    }
+
+    .kit-form button {
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+
+    .kit-note {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 1rem;
+    }
+
+    footer {
+      background: var(--noir);
+      border-top: 1px solid var(--border);
+      padding: 4rem 4% 2rem;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand .logo {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 300px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--ouro);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li { margin-bottom: 0.75rem; }
+
+    .footer-col a {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-col a:hover { color: var(--ouro); }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-bottom p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-social a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      transition: var(--transition);
+    }
+
+    .footer-social a:hover { color: var(--ouro); }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(0.5); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+
+    /* Programa Presença (01/12) */
+    .presenca { background: var(--petroleo-dark); }
+    .presenca .presenca-grid { grid-template-columns: repeat(4, 1fr); }
+    .presenca .tool-card { cursor: default; }
+    .presenca .tool-tag { margin-bottom: .6rem; display:inline-block; }
+    .presenca-custo { color: var(--ouro-light) !important; font-weight: 600; margin-top: 1rem; }
+    .presenca-oferta { max-width: 820px; margin: 3rem auto 0; text-align: center; }
+    .presenca-oferta p { color: var(--text-secondary); line-height: 1.7; margin-bottom: 1rem; font-size: 1.05rem; }
+    .presenca-preco { color: var(--text-primary) !important; }
+    .presenca-preco strong { color: var(--ouro); }
+    .presenca-frase { font-size: 1.15rem !important; color: var(--text-primary) !important; margin: 1.5rem 0 2rem !important; }
+    .presenca-frase em { color: var(--ouro-light); }
+    .presenca-oferta .hero-cta { justify-content: center; display: flex; gap: 1rem; flex-wrap: wrap; }
+    .presenca-assinatura { font-size: .9rem !important; color: var(--text-muted) !important; margin-top: 1.5rem; }
+    .kit-form .email-label { display:block; text-align:left; font-size:.9rem; color: var(--text-secondary); margin-bottom:.4rem; }
+    @media (max-width: 1024px) { .presenca .presenca-grid { grid-template-columns: 1fr 1fr; max-width: 800px; } }
+    @media (max-width: 768px) { .presenca .presenca-grid { grid-template-columns: 1fr; max-width: 500px; } }
+    @media (max-width: 1024px) {
+      .tools-grid { grid-template-columns: 1fr; max-width: 500px; }
+      .about-content { grid-template-columns: 1fr; gap: 2rem; }
+      .about-image { aspect-ratio: 3/4; max-height: 420px; }
+      .about-image img { object-position: center 20%; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: block; }
+      .hero { padding: 6rem 6% 6rem; }
+      section { padding: 4rem 6%; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+  <style id="rn-ajustes">
+    .nav-links a, nav .logo { white-space: nowrap; }
+    @media (max-width: 1240px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: block; }
+      .nav-links.open { display: flex; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 1.4rem; padding: 2rem 6%; background: var(--petroleo-dark, #06121C); border-bottom: 1px solid var(--border); }
+    }
+    .form-status { margin-top: 1rem; font-size: 0.85rem; color: var(--text-secondary); }
+    .form-status a { color: var(--ouro); }
+  </style>
+  <script>
+    // Envia formulários do Formspree sem sair da página
+    // De onde a pessoa veio (primeira página da visita): utm_source ou site de origem
+    window.rnCanal = (function () {
+      try {
+        var c = sessionStorage.getItem('rn_canal');
+        if (c) return c;
+        var q = new URLSearchParams(location.search), u = q.get('utm_source');
+        if (u) c = u + (q.get('utm_medium') ? '/' + q.get('utm_medium') : '') + (q.get('utm_campaign') ? '/' + q.get('utm_campaign') : '');
+        else if (document.referrer && document.referrer.indexOf(location.hostname) < 0) c = new URL(document.referrer).hostname.replace(/^www\./, '');
+        else c = 'direto';
+        sessionStorage.setItem('rn_canal', c);
+        return c;
+      } catch (e) { return 'direto'; }
+    })();
+    window.rnEnviar = function (form, ok, falha) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var b = form.querySelector('[type=submit]'), t = b ? b.textContent : '';
+        if (b) { b.disabled = true; b.textContent = 'Enviando...'; }
+        var fd = new FormData(form);
+        fd.set('canal', window.rnCanal);
+        if (fd.get('_subject')) fd.set('_subject', fd.get('_subject') + ' · via ' + window.rnCanal);
+        var formspree = function () {
+          fetch(form.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
+            .then(function (r) { if (!r.ok) throw r; ok(); })
+            .catch(function () { if (b) { b.disabled = false; b.textContent = t; } if (falha) falha(); });
+        };
+        // Kit: e-mail para a pessoa e aviso para o Reginaldo pelo Brevo; o Formspree só entra se o Brevo falhar
+        if (form.classList.contains('kit-form') && fd.get('email')) {
+          fetch('/.netlify/functions/kit', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: fd.get('email'), canal: window.rnCanal, origem: fd.get('origem') || 'kit', pagina: location.pathname }) })
+            .then(function (r) { return r.json(); })
+            .then(function (j) { if (j && j.avisado) ok(); else formspree(); })
+            .catch(formspree);
+          return;
+        }
+        formspree();
+      });
+    };
+    window.rnBaixarKit = function () {
+      var a = document.createElement('a');
+      a.href = '/kit-v2.pdf'; a.download = 'Kit_de_Decisao_Reginaldo_Negocia.pdf';
+      document.body.appendChild(a); a.click(); a.remove();
+    };
+    // WhatsApp: toda conversa chega dizendo de onde a pessoa veio e em qual página estava
+    document.addEventListener('DOMContentLoaded', function () {
+      var pag = location.pathname.replace(/^\/+|\.html$/g, '').replace(/^index$/, '') || 'inicio';
+      document.querySelectorAll('a[href*="wa.me/5511947909315"]').forEach(function (a) {
+        try {
+          var t = new URL(a.href).searchParams.get('text') || 'Olá, Reginaldo. Vim pelo site e quero conversar.';
+          if (t.indexOf('[origem:') < 0) t += ' [origem: ' + (window.rnCanal || 'direto') + ' · ' + pag + ']';
+          a.href = 'https://wa.me/5511947909315?text=' + encodeURIComponent(t);
+        } catch (e) {}
+      });
+    });
+    // Menu do celular
+    document.addEventListener('DOMContentLoaded', function () {
+      var b = document.querySelector('.mobile-menu-btn'), l = document.querySelector('.nav-links');
+      if (!b || !l) return;
+      b.setAttribute('aria-label', 'Menu');
+      b.addEventListener('click', function () { var o = l.classList.toggle('open'); b.textContent = o ? '✕' : '☰'; });
+      l.addEventListener('click', function (e) { if (e.target.tagName === 'A') { l.classList.remove('open'); b.textContent = '☰'; } });
+    });
+  </script>
+<style id="rn-ajustes-2512">h1,h2,h3,h4{text-wrap:balance}p,li,.hint{text-wrap:pretty}.hero-eyebrow,.hero-content h1,.hero-subtitle,.hero-cta,.scroll-indicator{opacity:1!important;transform:none!important;animation:none!important}.pe-cta-topo{margin:1.6rem 0 0}input::placeholder,textarea::placeholder{color:var(--text-secondary)!important}.zopa-marker{color:var(--text-primary)!important}</style>
+<style id="rn-presenca-2712">
+    .ct-form{border:1px solid var(--border-hover);padding:32px 30px;background:rgba(11,29,46,.55)}
+    .ct-form h3{font-family:'Cormorant Garamond',serif;font-size:1.7rem;margin:0 0 6px;color:var(--text-primary)}
+    .ct-form .sub{color:var(--text-secondary);margin:0 0 22px;font-size:.95rem}
+    .ct-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .ct-form input[type=text],.ct-form input[type=email],.ct-form input[type=tel]{width:100%;box-sizing:border-box;background:transparent;border:1px solid var(--border-hover);color:var(--text-primary);padding:13px 14px;font:inherit;margin-bottom:12px}
+    .ct-q{margin:18px 0 6px;color:var(--text-primary);font-weight:500;font-size:.98rem}
+    .ct-q span{color:var(--ouro);margin-right:6px}
+    .ct-opts{display:flex;flex-wrap:wrap;gap:8px}
+    .ct-opts label{border:1px solid var(--border-hover);padding:9px 13px;cursor:pointer;color:var(--text-secondary);font-size:.92rem;user-select:none}
+    .ct-opts input{position:absolute;opacity:0;pointer-events:none}
+    .ct-opts input:checked + span{color:var(--petroleo-dark)}
+    .ct-opts label:has(input:checked){background:var(--ouro);color:var(--petroleo-dark);border-color:var(--ouro)}
+    .ct-form .checkbox-group{margin:22px 0 18px}
+    .ct-form .btn{width:100%}
+    .ct-ok{display:none;border:1px solid var(--ouro);padding:30px;text-align:left}
+    .ct-ok.active{display:block}
+    .ct-ok h3{font-family:'Cormorant Garamond',serif;color:var(--ouro);font-size:1.8rem;margin:0 0 10px}
+    .ct-ok p{color:var(--text-secondary);line-height:1.7}
+    .ct-erro{color:#e9a0a0;font-size:.9rem;display:none;margin-top:10px}
+    .ct-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.presenca-pagina{padding-top:150px}
+.ficha-sec{padding:10px 24px 100px}
+.ficha-wrap{max-width:760px;margin:0 auto}
+.ct-full{width:100%;box-sizing:border-box;margin-top:12px}
+.ct-form .checkbox-group{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--text-secondary);line-height:1.5}
+.ct-form .checkbox-group input{margin-top:3px}
+.ct-form .checkbox-group a{color:var(--ouro)}
+@media (max-width:860px){.ct-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <a href="/" class="logo">Reginaldo <span>Negocia</span></a>
+    <ul class="nav-links">
+      <li><a href="/">Início</a></li>
+      <li><a href="/contrato.html">Contratos</a></li>
+      <li><a href="/para-empresas.html">Para empresas</a></li>
+      <li><a href="/presenca.html">Presença</a></li>
+      <li><a href="/kit.html">Kit Gratuito</a></li>
+      <li><a href="/sobre.html">Sobre</a></li>
+      <li><a href="/contato.html" class="highlight">Contato</a></li>
+    </ul>
+    <button class="mobile-menu-btn" aria-label="Menu">☰</button>
+  </nav>
+
+  <canvas id="particles-canvas" style="display:none"></canvas>
+  <section class="tools presenca presenca-pagina" id="programa">
+    <div class="section-header reveal">
+      <p class="section-eyebrow">Programa Presença e Comunicação</p>
+      <h2 class="section-title">Você sabe o assunto.<br><em>Mas, na hora de falar, quem parece mais seguro leva o mérito.</em></h2>
+      <p class="section-desc">
+        Na reunião, você tinha a resposta certa e ficou quieto. Na apresentação, a voz falhou e a ideia boa pareceu fraca.
+        Na entrevista, você falou demais e não disse o que importava. Não é falta de competência. É falta de presença, e quem está do outro lado percebe.
+      </p>
+      <p class="section-desc presenca-custo">
+        Cada vez que isso acontece, alguém com menos preparo ocupa o espaço que era seu: na promoção, no projeto, no aumento.
+      </p>
+    </div>
+
+    <div class="tools-grid presenca-grid">
+      <div class="tool-card reveal">
+        <span class="tool-tag">Encontro 1</span>
+        <h3>Presença</h3>
+        <p>Voz, ritmo, pausa, olhar e postura. Você fala, eu corrijo na hora, você repete.</p>
+      </div>
+      <div class="tool-card reveal">
+        <span class="tool-tag">Encontro 2</span>
+        <h3>Estrutura</h3>
+        <p>Abertura que prende a atenção, história no meio e um final que fica na cabeça de quem ouviu.</p>
+      </div>
+      <div class="tool-card reveal">
+        <span class="tool-tag">Encontro 3</span>
+        <h3>Situação real</h3>
+        <p>Reunião, entrevista, negociação e aquela pergunta difícil que você evita.</p>
+      </div>
+      <div class="tool-card reveal">
+        <span class="tool-tag">Encontro 4</span>
+        <h3>Prova final</h3>
+        <p>Simulação completa da sua situação e um plano para os 30 dias seguintes.</p>
+      </div>
+    </div>
+
+    <div class="presenca-oferta reveal">
+      <p>
+        4 encontros individuais de 1h, ao vivo pelo Google Meet, um por semana. Mais da metade de cada encontro é prática.
+        Inclui a apostila, o Caderno de Aberturas e Finais de Impacto e o Roteiro de Preparação.
+      </p>
+      <p class="presenca-preco">
+        Condição de lançamento até 31/12: <strong>R$&nbsp;930 à vista</strong> ou 3x de R$&nbsp;331,89 (total de R$&nbsp;995,67 no&nbsp;cartão). Você começa em dezembro ou em janeiro.
+      </p>
+      <p class="presenca-frase">
+        <em>2027 não precisa ser o ano em que você promete mudar. Pode ser o ano em que as pessoas começam a perceber que você mudou.</em>
+      </p>
+      <div class="hero-cta">
+        <a href="#ficha" class="btn btn-primary">Preencher a ficha de interesse</a>
+      </div>
+      <p class="presenca-assinatura">Reginaldo D'Elboux Lourenço · 19 anos em Compras e negociação · Fundador da Krondex</p>
+    </div>
+  </section>
+
+  <section class="ficha-sec" id="ficha">
+    <div class="ficha-wrap">
+      <form class="ct-form" id="pr-form" action="https://formspree.io/f/xbdwnjav" method="POST">
+        <input type="hidden" name="_subject" value="[Presença] Nova ficha de interesse">
+        <input type="hidden" name="origem" value="presenca_page">
+        <h3>Ficha de interesse em 2 minutos</h3>
+        <p class="sub">Eu leio pessoalmente. Se fizer sentido, o WhatsApp abre com as suas respostas e a gente marca o primeiro encontro.</p>
+        <div class="ct-row">
+          <input type="text" name="nome" placeholder="Seu nome" required maxlength="80">
+          <input type="tel" name="whatsapp" placeholder="WhatsApp com DDD" required maxlength="20">
+        </div>
+        <input type="email" name="email" placeholder="E-mail" required maxlength="120" class="ct-full">
+        <p class="ct-q"><span>1</span>Onde você mais perde espaço quando fala?</p>
+        <div class="ct-opts"><label><input type="radio" name="onde" value="Reunião com chefia ou diretoria" required><span>Reunião com chefia ou diretoria</span></label><label><input type="radio" name="onde" value="Apresentação" required><span>Apresentação</span></label><label><input type="radio" name="onde" value="Entrevista de emprego" required><span>Entrevista de emprego</span></label><label><input type="radio" name="onde" value="Negociação" required><span>Negociação</span></label><label><input type="radio" name="onde" value="Venda" required><span>Venda</span></label><label><input type="radio" name="onde" value="Outra" required><span>Outra</span></label></div>
+        <p class="ct-q"><span>2</span>O que acontece hoje?</p>
+        <div class="ct-opts"><label><input type="radio" name="oque" value="Travo e fico quieto" required><span>Travo e fico quieto</span></label><label><input type="radio" name="oque" value="Falo demais e perco o ponto" required><span>Falo demais e perco o ponto</span></label><label><input type="radio" name="oque" value="A voz falha ou acelera" required><span>A voz falha ou acelera</span></label><label><input type="radio" name="oque" value="Sei o assunto, mas não convenço" required><span>Sei o assunto, mas não convenço</span></label></div>
+        <p class="ct-q"><span>3</span>Tem alguma situação com data marcada?</p>
+        <div class="ct-opts"><label><input type="radio" name="data" value="Sim, nos próximos 30 dias" required><span>Sim, nos próximos 30 dias</span></label><label><input type="radio" name="data" value="Sim, nos próximos 90 dias" required><span>Sim, nos próximos 90 dias</span></label><label><input type="radio" name="data" value="Não" required><span>Não</span></label></div>
+        <p class="ct-q"><span>4</span>O Presença custa R$&nbsp;930 à vista até 31/12. Este é um momento em que você consegue investir em você?</p>
+        <div class="ct-opts"><label><input type="radio" name="investimento" value="Sim" required><span>Sim</span></label><label><input type="radio" name="investimento" value="Sim, com planejamento" required><span>Sim, com planejamento</span></label><label><input type="radio" name="investimento" value="Não neste momento" required><span>Não neste momento</span></label></div>
+        <div class="checkbox-group">
+          <input type="checkbox" id="lgpd-pr" name="lgpd_consent" required>
+          <label for="lgpd-pr">Concordo em ser contatado sobre o Programa Presença por WhatsApp e e-mail. Li e aceito a <a href="/privacidade.html">Política de Privacidade</a>.</label>
+        </div>
+        <button type="submit" class="btn btn-primary" id="pr-btn">Enviar minha ficha</button>
+        <p class="ct-erro" id="pr-erro">Não consegui enviar agora. Tente de novo ou me chame no WhatsApp.</p>
+      </form>
+      <div class="ct-ok" id="pr-ok">
+        <h3>Ficha recebida.</h3>
+        <p>Toque no botão: o WhatsApp abre com a palavra PRESENÇA e as suas respostas já preenchidas. Por lá a gente marca o primeiro encontro.</p>
+        <a href="#" class="btn btn-primary" id="pr-zap" target="_blank" rel="noopener">Abrir o WhatsApp com a minha ficha</a>
+      </div>
+      <div class="ct-ok" id="pr-triagem">
+        <h3>Ficha recebida.</h3>
+        <p>Eu leio pessoalmente e te chamo no WhatsApp quando fizer sentido. Enquanto isso, o <a href="/kit.html">Kit de Decisão</a> é gratuito.</p>
+      </div>
+    </div>
+  </section>
+  <script>
+  (function(){
+    var f=document.getElementById('pr-form'); if(!f) return;
+    function zap(fd){
+      var n=String(fd.get('nome')||'').trim();
+      var msg='PRESENÇA\nReginaldo, tudo bem? Sou '+(n.split(' ')[0]||n)+'. Preenchi a ficha do Programa Presença.\n\n'+
+        'Onde perco espaço: '+fd.get('onde')+'\nO que acontece: '+fd.get('oque')+'\nData marcada: '+fd.get('data')+'\nInvestimento agora: '+fd.get('investimento');
+      return 'https://wa.me/5511947909315?text='+encodeURIComponent(msg);
+    }
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var b=document.getElementById('pr-btn'),fd=new FormData(f),ok=fd.get('investimento')!=='Não neste momento';
+      fd.set('qualificado',ok?'sim':'triagem'); fd.set('canal',window.rnCanal||'direto');
+      b.disabled=true;b.textContent='Enviando...';
+      fetch(f.action,{method:'POST',body:fd,headers:{Accept:'application/json'}})
+        .then(function(r){if(!r.ok)throw r;
+          f.style.display='none';
+          if(ok){document.getElementById('pr-zap').href=zap(fd);document.getElementById('pr-ok').classList.add('active');}
+          else{document.getElementById('pr-triagem').classList.add('active');}
+        })
+        .catch(function(){b.disabled=false;b.textContent='Enviar minha ficha';document.getElementById('pr-erro').style.display='block';});
+    });
+  })();
+  </script>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="logo">Reginaldo <span>Negocia</span></a>
+        <p>
+          Presença, leitura e posicionamento na prática. 
+          Para quem precisa decidir, vender, comprar e negociar com mais controle.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Ferramentas</h4>
+        <ul>
+          <li><a href="/arena.html">Arena do Negociador</a></li>
+          <li><a href="/batna-zopa.html">Calculadora BATNA/ZOPA</a></li>
+          <li><a href="/prep-ia.html">Prep Estratégico</a></li>
+          <li><a href="/kit.html">Kit de Decisão</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Páginas</h4>
+        <ul>
+          <li><a href="/contrato.html">Revisão de contratos</a></li>
+          <li><a href="/para-empresas.html">Para empresas</a></li>
+          <li><a href="/presenca.html">Programa Presença</a></li>
+          <li><a href="/sobre.html">Sobre</a></li>
+          <li><a href="/contato.html">Contato</a></li>
+          <li><a href="/privacidade.html">Privacidade</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Conecte-se</h4>
+        <ul>
+          <li><a href="https://instagram.com/reginaldonegocia" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/in/reginaldonegocia" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://youtube.com/@reginaldonegocia" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://wa.me/5511947909315" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Reginaldo Negocia. Todos os direitos reservados.</p>
+      <div class="footer-social">
+        <a href="https://instagram.com/reginaldonegocia" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/in/reginaldonegocia" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://youtube.com/@reginaldonegocia" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let mouse = { x: null, y: null };
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 1.5 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.3;
+        this.speedY = (Math.random() - 0.5) * 0.3;
+        this.opacity = Math.random() * 0.5 + 0.1;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x > canvas.width) this.x = 0;
+        if (this.x < 0) this.x = canvas.width;
+        if (this.y > canvas.height) this.y = 0;
+        if (this.y < 0) this.y = canvas.height;
+      }
+      draw() {
+        ctx.fillStyle = `rgba(201, 168, 76, ${this.opacity})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      particles = [];
+      const count = Math.min(window.innerWidth / 10, 80);
+      for (let i = 0; i < count; i++) {
+        particles.push(new Particle());
+      }
+    }
+    initParticles();
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => { p.update(); p.draw(); });
+
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 120) {
+            ctx.strokeStyle = `rgba(201, 168, 76, ${0.08 * (1 - dist / 120)})`;
+            ctx.lineWidth = 0.5;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    reveals.forEach(el => revealObserver.observe(el));
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+  <script>
+    (function () {
+      var f = document.getElementById('home-kit-form');
+      if (!f) return;
+      function entrega() {
+        f.innerHTML = '<p style="color:var(--ouro);font-size:1.05rem;margin-bottom:1rem">Pronto. O download começou.</p>' +
+          '<a href="/kit-v2.pdf" download class="btn btn-primary">Baixar o Kit de novo</a>' +
+          '<p style="margin-top:2rem;color:var(--text-secondary)">O Kit organiza a sua cabeça. Na empresa, o primeiro passo é abrir 1 contrato que pesa no caixa. ' +
+          '<a href="/para-empresas.html" style="color:var(--ouro)">Ver como funciona para empresas</a></p>';
+        document.getElementById('home-kit-note').style.display = 'none';
+        rnBaixarKit();
+      }
+      rnEnviar(f, entrega, entrega);
+    })();
+  </script>
+
+</body>
+</html>
