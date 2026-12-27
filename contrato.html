@@ -624,6 +624,7 @@
       <div class="ct-box">
         <h4>Quem abre o contrato com você</h4>
         <p>Reginaldo D'Elboux Lourenço. 19 anos em Compras, mais de R$ 2 bilhões negociados, sempre do lado de quem decide a contratação. Numa rede de food service com mais de 30 lojas, onde estruturei Compras do zero: 31,9% de economia na troca do fornecedor de embalagens e reajustes não autorizados revertidos por notificação formal.</p>
+        <p class="ct-fonte">Fonte: meu currículo, versão de 10/12/2026. Escopo: rede de hamburguerias com mais de 30 lojas em SP e RJ, em 2026. Resultado de carreira, não promessa.</p>
       </div>
       <div class="ct-box">
         <h4>Para quem é</h4>
@@ -683,6 +684,34 @@
     </div>
   </div>
 
+
+  <section class="cm-sec" aria-label="Antes e depois">
+    <h2>O mesmo contrato: no automático ou aberto.</h2>
+    <div class="cm-ad">
+      <div class="cm-col antes"><h3>No automático</h3><ul>
+        <li>O reajuste chega por e-mail e alguém aprova sem pedir a conta.</li>
+        <li>O contrato renova sozinho no aniversário, com o índice cheio.</li>
+        <li>Ninguém cota aquele preço desde a assinatura.</li>
+        <li>Multa e aviso prévio escritos para proteger só o fornecedor.</li>
+      </ul></div>
+      <div class="cm-col depois"><h3>Com o mapa dos 5 maiores contratos</h3><ul>
+        <li>Preço, reajuste, prazo e condição de cada contrato na mesma folha.</li>
+        <li>Uma decisão por contrato: renegociar, trocar de fornecedor ou manter.</li>
+        <li>Datas de renovação e de aviso marcadas antes de vencer.</li>
+        <li>A parte variável é 20% da economia implementada e paga. Sem economia, não existe parte variável.</li>
+      </ul></div>
+    </div>
+  </section>
+  <section class="cm-sec cm-faq" aria-label="Perguntas frequentes">
+    <h2>Antes de preencher</h2>
+    <details><summary>Quanto custa?</summary><p>A conversa de 15 minutos não custa nada. Se fizer sentido seguir, a revisão dos 5 maiores contratos tem valor fixo de R$&nbsp;3.500 (metade na assinatura, metade na entrega do mapa) mais 20% da economia implementada e paga, por 12 meses em cada contrato.</p></details>
+    <details><summary>Quanto tempo leva?</summary><p>A ficha, 2 minutos. A conversa, 15 minutos. A revisão completa dos 5 contratos, 30 dias.</p></details>
+    <details><summary>Preciso mandar o contrato antes?</summary><p>Não. Na conversa você abre 1 contrato comigo, ou só me diz o nome do fornecedor que mais te preocupa.</p></details>
+    <details><summary>Quem me chama depois da ficha?</summary><p>Eu, Reginaldo, pelo WhatsApp. Não tem vendedor no meio.</p></details>
+    <details><summary>O que acontece depois que eu envio?</summary><p>Se o perfil bate, o WhatsApp abre com as suas respostas e você escolhe o horário. Se não for o momento, a tela diz isso com clareza e o Kit de Decisão fica liberado, de graça.</p></details>
+    <details><summary>Isso substitui o meu jurídico?</summary><p>Não. A conversa é comercial: preço, reajuste, prazo e condição. Parecer jurídico ou tributário fica fora.</p></details>
+  </section>
+  <div class="cm-fixo"><a href="#ct-form" class="btn btn-primary">Avaliar 1 contrato em 15 minutos</a></div>
   <footer>
     <div class="footer-grid">
       <div class="footer-brand">
@@ -777,6 +806,158 @@
         .catch(falha);
     });
   </script>
+<style id="rn-ficha-passos">
+.fx-step{display:none}.fx-step.on{display:block;animation:fxin .25s ease}
+@keyframes fxin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fx-bar{height:3px;background:rgba(201,168,76,.18);margin:0 0 10px}.fx-bar span{display:block;height:100%;width:0;background:var(--ouro);transition:width .3s}
+.fx-cnt{color:var(--text-muted);font-size:.8rem;letter-spacing:.08em;margin:0 0 10px;min-height:1.1em}
+.fx-on .fx-step .ct-q{font-family:'Cormorant Garamond',serif;font-size:1.5rem;line-height:1.25;font-weight:600;margin:4px 0 18px}
+.fx-on .fx-step .ct-q span{display:none}
+.fx-on .ct-opts{flex-direction:column}.fx-on .ct-opts label{padding:14px 16px;font-size:1rem}
+.fx-on .fx-step input[type=text],.fx-on .fx-step input[type=email],.fx-on .fx-step input[type=tel]{font-size:1.05rem;padding:14px 16px}
+.fx-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
+.fx-back{background:none;border:0;color:var(--text-secondary);cursor:pointer;font-size:.92rem;padding:8px 0}
+.ct-form .fx-nav .btn{width:auto;min-width:160px}
+.fx-msg{color:#e9a0a0;font-size:.88rem;margin:10px 0 0;display:none}
+.fx-dica{color:var(--text-muted);font-size:.82rem;margin:10px 0 0}
+.fx-quem{display:flex;gap:14px;align-items:center;margin:0 0 20px}
+.fx-quem img{width:60px;height:60px;border-radius:50%;object-fit:cover;border:1px solid var(--border-hover);flex-shrink:0}
+.fx-quem p{margin:0!important}
+.fx-assina{display:flex;gap:12px;align-items:center;margin:0 0 14px}
+.fx-assina img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:1px solid var(--border-hover)}
+.fx-assina span{color:var(--text-secondary);font-size:.88rem}
+</style>
+<script>
+(function(){
+  var FOTO='data:image/jpeg;base64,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';
+  function foto(cls){var d=document.createElement('div');d.className=cls;var im=new Image();im.src=FOTO;im.alt="Reginaldo D'Elboux Lourenço";d.appendChild(im);return d;}
+  function passo(form){
+    if(!form||form.classList.contains('fx-on')) return;
+    var kids=[].slice.call(form.children), intro=[], qs=[], fim=[], i=0;
+    function etapa(nodes,tipo){var s=document.createElement('div');s.className='fx-step';s.setAttribute('data-tipo',tipo);nodes.forEach(function(n){s.appendChild(n);});qs.push(s);}
+    function rotulo(inp){var l=document.createElement('p');l.className='ct-q';l.textContent=inp.placeholder;return l;}
+    while(i<kids.length){var k=kids[i];
+      if(k.tagName==='INPUT'&&k.type==='hidden'){i++;continue;}
+      if(k.tagName==='H3'||(k.tagName==='P'&&k.classList.contains('sub'))){intro.push(k);i++;continue;}
+      if(k.classList.contains('ct-row')){[].slice.call(k.querySelectorAll('input')).forEach(function(inp){etapa([rotulo(inp),inp],'texto');});k.parentNode.removeChild(k);i++;continue;}
+      if(k.tagName==='INPUT'){etapa([rotulo(k),k],'texto');i++;continue;}
+      if(k.classList.contains('ct-q')&&kids[i+1]){var o=kids[i+1];var tipo=o.querySelector('input[type=radio]')?'unica':'varias';var extra=[];if(tipo==='varias'){var d=document.createElement('p');d.className='fx-dica';d.textContent='Pode marcar mais de uma.';extra=[d];}etapa([k,o].concat(extra),tipo);i+=2;continue;}
+      fim.push(k);i++;
+    }
+    var bar=document.createElement('div');bar.className='fx-bar';bar.appendChild(document.createElement('span'));
+    var cnt=document.createElement('p');cnt.className='fx-cnt';
+    var ini=document.createElement('div');ini.className='fx-step';intro.forEach(function(n){if(n.tagName==='P'&&n.classList.contains('sub')){var q=foto('fx-quem');q.appendChild(n);ini.appendChild(q);}else{ini.appendChild(n);}});
+    var go=document.createElement('button');go.type='button';go.className='btn btn-primary';go.textContent='Começar';ini.appendChild(go);
+    var fe=document.createElement('div');fe.className='fx-step';fim.forEach(function(n){fe.appendChild(n);});
+    var msg=document.createElement('p');msg.className='fx-msg';msg.textContent='Escolha uma opção para continuar.';
+    var nav=document.createElement('div');nav.className='fx-nav';
+    var back=document.createElement('button');back.type='button';back.className='fx-back';back.textContent='← Voltar';
+    var next=document.createElement('button');next.type='button';next.className='btn btn-primary';next.textContent='Continuar';
+    nav.appendChild(back);nav.appendChild(next);
+    var todas=[ini].concat(qs).concat([fe]);
+    form.appendChild(bar);form.appendChild(cnt);todas.forEach(function(s){form.appendChild(s);});form.appendChild(msg);form.appendChild(nav);
+    form.classList.add('fx-on');
+    var n=0, total=qs.length;
+    function mostra(j,rolar){n=j;msg.style.display='none';
+      todas.forEach(function(s,k){s.classList.toggle('on',k===j);});
+      bar.firstChild.style.width=Math.round(100*j/(todas.length-1))+'%';
+      cnt.textContent=(j>0&&j<=total)?('Pergunta '+j+' de '+total):(j>total?'Último passo':'');
+      nav.style.display=j===0?'none':'flex';next.style.display=j===todas.length-1?'none':'';
+      var t=todas[j].querySelector('input[type=text],input[type=email],input[type=tel]');if(t&&rolar)setTimeout(function(){t.focus();},60);
+      if(rolar){var r=form.getBoundingClientRect();if(r.top<70||r.top>window.innerHeight*0.6)window.scrollTo({top:window.scrollY+r.top-90,behavior:'smooth'});}
+    }
+    function valida(){var s=todas[n],tipo=s.getAttribute('data-tipo');
+      if(tipo==='texto'){var t=s.querySelector('input');if(!t.checkValidity()){t.reportValidity();return false;}return true;}
+      if(tipo==='unica'){var r=s.querySelector('input[type=radio]');var g=form.querySelectorAll('input[name="'+r.name+'"]');if(![].some.call(g,function(e){return e.checked;})){msg.style.display='block';return false;}}
+      return true;}
+    go.addEventListener('click',function(){mostra(1,true);});
+    next.addEventListener('click',function(){if(valida())mostra(n+1,true);});
+    back.addEventListener('click',function(){if(n>0)mostra(n-1,true);});
+    form.addEventListener('change',function(e){if(e.target.type==='radio'&&todas[n].contains(e.target)){msg.style.display='none';setTimeout(function(){if(valida())mostra(n+1,true);},260);}});
+    form.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'&&n<todas.length-1){e.preventDefault();if(valida())mostra(n+1,true);}});
+    mostra(0,false);
+  }
+  ['ct-ok-agenda','ct-ok-triagem','pr-ok','pr-triagem'].forEach(function(id){var el=document.getElementById(id);if(!el)return;var a=foto('fx-assina');var s=document.createElement('span');s.textContent="Reginaldo D'Elboux Lourenço · sou eu que leio e respondo";a.appendChild(s);el.insertBefore(a,el.firstChild);});
+  passo(document.getElementById('ct-form'));
+  passo(document.getElementById('pr-form'));
+})();
+</script>
+
+<script>window.CM_ALVO="#ct-form";</script><style id="rn-camada-2712">
+.cm-sec{max-width:1100px;margin:0 auto;padding:20px 24px 70px}
+.cm-sec h2{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--ouro);font-weight:600;line-height:1.15;margin:0 0 22px;text-wrap:balance}
+.cm-ad{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cm-col{border:1px solid var(--border-hover);padding:22px 24px;background:rgba(255,255,255,.02)}
+.cm-col h3{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px;color:var(--text-secondary)}
+.cm-col.depois{border-color:var(--ouro)}.cm-col.depois h3{color:var(--ouro)}
+.cm-col ul{list-style:none;margin:0;padding:0}
+.cm-col li{color:var(--text-secondary);line-height:1.6;padding:8px 0 8px 26px;position:relative;border-top:1px solid rgba(255,255,255,.06)}
+.cm-col li:first-child{border-top:0}
+.cm-col.antes li:before{content:'✕';position:absolute;left:0;color:#c77;font-size:.85rem;top:9px}
+.cm-col.depois li:before{content:'✓';position:absolute;left:0;color:var(--ouro);top:8px}
+.cm-col.depois li{color:var(--text-primary)}
+.cm-faq details{border-top:1px solid rgba(255,255,255,.08);padding:4px 0}
+.cm-faq details:last-child{border-bottom:1px solid rgba(255,255,255,.08)}
+.cm-faq summary{cursor:pointer;list-style:none;padding:14px 30px 14px 0;font-weight:600;color:var(--text-primary);position:relative}
+.cm-faq summary::-webkit-details-marker{display:none}
+.cm-faq summary:after{content:'+';position:absolute;right:4px;top:12px;color:var(--ouro);font-size:1.2rem}
+.cm-faq details[open] summary:after{content:'–'}
+.cm-faq details p{color:var(--text-secondary);line-height:1.7;margin:0 0 16px}
+.ct-fonte{font-size:.78rem!important;color:var(--text-muted)!important;line-height:1.5!important;margin:10px 0 0!important}
+.cm-fixo{display:none}
+@media (max-width:860px){
+ .cm-ad{grid-template-columns:1fr}
+ .cm-sec{padding:10px 20px 50px}.cm-sec h2{font-size:1.65rem}
+ .cm-fixo{display:block;position:fixed;left:0;right:0;bottom:0;z-index:90;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(9,29,57,.96);border-top:1px solid var(--border-hover);transition:transform .25s}
+ .cm-fixo.fora{transform:translateY(110%)}
+ .cm-fixo a{display:block;text-align:center;width:100%;box-sizing:border-box}
+ body.cm-tem-fixo footer{padding-bottom:90px}
+}
+
+.ct-ok a:not(.btn){color:var(--ouro)}
+.fx-diag{color:var(--text-primary)!important;line-height:1.65;border-left:2px solid var(--ouro);padding:2px 0 2px 14px;margin:0 0 14px!important}
+</style>
+<script>
+(function(){
+  // botão fixo no celular: some quando a ficha está na tela
+  var alvo=document.querySelector(window.CM_ALVO||'#ficha'), fixo=document.querySelector('.cm-fixo');
+  if(alvo&&fixo){document.body.classList.add('cm-tem-fixo');
+    var vis=false;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting;fixo.classList.toggle('fora',vis);});},{threshold:0.05});
+    io.observe(alvo); var ft=document.querySelector('footer'); if(ft) io.observe(ft);
+    ['ct-form','pr-form'].forEach(function(id){var f=document.getElementById(id);if(f)f.addEventListener('submit',function(){io.disconnect();fixo.classList.add('fora');});});
+  }
+  function primeiro(fd){var n=String(fd.get('nome')||'').trim().split(/\s+/)[0]||'';return n?n.charAt(0).toUpperCase()+n.slice(1):'';}
+  function junta(a){if(a.length<2)return a.join('');return a.slice(0,-1).join(', ')+' e '+a[a.length-1];}
+  function cap(t){return t.charAt(0).toUpperCase()+t.slice(1);}
+  function poe(id,titulo,diag){var el=document.getElementById(id);if(!el)return;var h=el.querySelector('h3');if(h&&titulo)h.textContent=titulo;
+    var d=el.querySelector('.fx-diag');if(!d){d=document.createElement('p');d.className='fx-diag';h.parentNode.insertBefore(d,h.nextSibling);}d.textContent=diag;}
+  var ct=document.getElementById('ct-form');
+  if(ct) ct.addEventListener('submit',function(){
+    var fd=new FormData(ct),n=primeiro(fd),v=n?n+', ':'';
+    var M={'Manutenção':'manutenção','Limpeza, segurança e facilities':'limpeza, segurança e facilities','Aluguel de equipamentos':'aluguel de equipamentos','Transporte':'transporte','Embalagens e insumos':'embalagens e insumos','TI e telefonia':'TI e telefonia','Outro':'outros contratos'};
+    var ps=fd.getAll('pesam').map(function(x){return M[x]||x;});
+    var F={'Até R$ 20 mil':'até R$ 20 mil','R$ 20 a 100 mil':'entre R$ 20 e 100 mil','R$ 100 a 500 mil':'entre R$ 100 e 500 mil','Acima de R$ 500 mil':'mais de R$ 500 mil'};
+    var Q={'O dono':'Quem cuida hoje é o próprio dono.','Financeiro ou administrativo':'Quem cuida hoje é o financeiro ou o administrativo.','Ninguém fixo':'Hoje ninguém cuida disso de forma fixa.'};
+    var R={'Sim':'Pelo menos um renova ou pede reajuste nos próximos 90 dias: é por ele que a gente começa, antes de o reajuste entrar.','Não sei':'Ninguém sabe quando eles renovam: a gente começa marcando essas datas, porque contrato sem data marcada renova no automático.','Não':'Nenhum renova nos próximos 90 dias: dá para abrir com calma e chegar na próxima renovação com a conta pronta.'};
+    var base=(ps.length?'os contratos que mais pesam são '+junta(ps.map(function(x){return x==='outros contratos'?'de outros tipos':'de '+x;}))+', e somam ':'os contratos somam ')+(F[fd.get('faixa')]||'')+' por mês. ';
+    var ok=fd.get('compras')!=='Tem gerente de Compras'&&fd.get('faixa')!=='Até R$ 20 mil'&&fd.get('investimento')!=='Não agora';
+    if(ok){poe('ct-ok-agenda',v+'agora escolha o horário.','Pelo que você marcou, '+base+(Q[fd.get('compras')]||'')+' '+(R[fd.get('renova')]||''));}
+    else{var mot=fd.get('compras')==='Tem gerente de Compras'?'Pelo que você marcou, vocês já têm gerente de Compras cuidando dos contratos. Nesse caso, a revisão de fora não é o primeiro passo.':(fd.get('faixa')==='Até R$ 20 mil'?'Pelo que você marcou, esses contratos somam até R$ 20 mil por mês. Nesse volume, o valor fixo da revisão pode não se pagar.':'Pelo que você marcou, agora não é o momento de investir na revisão. Tudo bem: quando o próximo reajuste chegar, a ficha continua aqui.');
+      poe('ct-ok-triagem',v+'recebido.',mot);}
+  },true);
+  var pr=document.getElementById('pr-form');
+  if(pr) pr.addEventListener('submit',function(){
+    var fd=new FormData(pr),n=primeiro(fd),v=n?n+', ':'';
+    var O={'Reunião com chefia ou diretoria':'reunião com chefia ou diretoria','Apresentação':'apresentação','Entrevista de emprego':'entrevista de emprego','Negociação':'negociação','Venda':'venda','Outra':'uma situação que não está na lista'};
+    var A={'Travo e fico quieto':'trava e fica quieto','Falo demais e perco o ponto':'fala demais e perde o ponto','A voz falha ou acelera':'a voz falha ou acelera','Sei o assunto, mas não convenço':'sabe o assunto, mas não convence'};
+    var D={'Sim, nos próximos 30 dias':'Com data marcada em até 30 dias, a gente começa já e a sua situação vira o treino.','Sim, nos próximos 90 dias':'Com data marcada em até 90 dias, os 4 encontros cabem antes dela.','Não':'Sem data marcada, você treina antes de a próxima chegar.'};
+    var ok=fd.get('investimento')!=='Não neste momento';
+    if(ok){poe('pr-ok',v+'ficha recebida.','Pelo que você marcou: você perde espaço em '+(O[fd.get('onde')]||'')+' e hoje '+(A[fd.get('oque')]||'')+'. '+(D[fd.get('data')]||''));}
+    else{poe('pr-triagem',v+'ficha recebida.','Pelo que você marcou, agora não é o momento de investir. Tudo bem.');}
+  },true);
+})();
+</script>
 
 </body>
 </html>
