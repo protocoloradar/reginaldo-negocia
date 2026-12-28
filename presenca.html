@@ -14,8 +14,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Reginaldo Negocia">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Reginaldo Negocia | Estratégia, Leitura e Posicionamento">
-  <meta property="og:description" content="Reginaldo Negocia — Estratégia, leitura humana e posicionamento para quem precisa decidir, vender, comprar e negociar com mais controle.">
+  <meta property="og:title" content="Programa Presença e Comunicação | Reginaldo Negocia">
+  <meta property="og:description" content="Você sabe o assunto, mas na hora de falar quem parece mais seguro leva o mérito. 4 encontros individuais ao vivo para parar de engolir a resposta.">
   <meta property="og:url" content="https://reginaldonegocia.com.br/">
   <meta property="og:image" content="https://reginaldonegocia.com.br/og.jpg">
   <meta property="og:image:width" content="1200">
@@ -763,6 +763,7 @@
     }
   </style>
   <style id="rn-ajustes">
+    .ct-planob{font-size:.85rem;color:var(--text-secondary);margin-top:1rem;line-height:1.6}.ct-planob a,.ct-erro a{color:var(--ouro)}
     body { font-variant-numeric: lining-nums; }
     .nav-links a, nav .logo { white-space: nowrap; }
     @media (max-width: 1240px) {
@@ -952,6 +953,7 @@
   <section class="ficha-sec" id="ficha">
     <div class="ficha-wrap">
       <form class="ct-form" id="pr-form" action="https://formspree.io/f/xbdwnjav" method="POST">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <input type="hidden" name="_subject" value="[Presença] Nova ficha de interesse">
         <input type="hidden" name="origem" value="presenca_page">
         <h3>Ficha de interesse em 2 minutos</h3>
@@ -974,12 +976,13 @@
           <label for="lgpd-pr">Concordo em ser contatado sobre o Programa Presença por WhatsApp e e-mail. Li e aceito a <a href="/privacidade.html">Política de Privacidade</a>.</label>
         </div>
         <button type="submit" class="btn btn-primary" id="pr-btn">Enviar minha ficha</button>
-        <p class="ct-erro" id="pr-erro">Não consegui enviar agora. Tente de novo ou me chame no WhatsApp.</p>
+        <p class="ct-erro" id="pr-erro">Não consegui enviar agora. Tente de novo ou me chame direto no <a href="https://wa.me/5511947909315?text=PRESEN%C3%87A%3A%20preenchi%20a%20ficha%20do%20site%20e%20quero%20marcar%20o%20primeiro%20encontro." target="_blank" rel="noopener">WhatsApp (11)&nbsp;94790-9315</a>.</p>
       </form>
       <div class="ct-ok" id="pr-ok">
         <h3>Ficha recebida.</h3>
         <p>Toque no botão: o WhatsApp abre com a palavra PRESENÇA e as suas respostas já preenchidas. Por lá a gente marca o primeiro&nbsp;encontro.</p>
         <a href="#" class="btn btn-primary" id="pr-zap" target="_blank" rel="noopener">Abrir o WhatsApp com a minha ficha</a>
+        <p class="ct-planob">Se o WhatsApp não abrir, escreva para <a href="mailto:reginaldonegocia@gmail.com?subject=PRESEN%C3%87A%20-%20ficha%20do%20site">reginaldonegocia@gmail.com</a> com o assunto PRESENÇA. Eu respondo&nbsp;pessoalmente.</p>
       </div>
       <div class="ct-ok" id="pr-triagem">
         <h3>Ficha recebida.</h3>
@@ -1345,5 +1348,15 @@
 })();
 </script>
 
+<script id="rn-eventos">
+(function(){
+  // Eventos prontos para Google Analytics (dataLayer/gtag) e Pixel (fbq). Sem essas ferramentas instaladas, nada é enviado.
+  window.rnEvento=function(n,d){try{d=d||{};d.pagina=location.pathname;d.canal=window.rnCanal||'direto';(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:n},d));if(window.gtag)window.gtag('event',n,d);if(window.fbq)window.fbq('trackCustom',n,d);}catch(e){}};
+  var iniciadas={};
+  document.addEventListener('focusin',function(e){var f=e.target&&e.target.closest&&e.target.closest('form');if(f&&f.id&&!iniciadas[f.id]){iniciadas[f.id]=1;window.rnEvento('ficha_iniciada',{ficha:f.id});}});
+  document.addEventListener('submit',function(e){var f=e.target;if(f&&f.id)window.rnEvento('ficha_enviada',{ficha:f.id});},true);
+  document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(a)window.rnEvento('clique_whatsapp',{botao:(a.id||a.textContent||'').trim().slice(0,60)});},true);
+})();
+</script>
 </body>
 </html>

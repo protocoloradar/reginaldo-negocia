@@ -510,6 +510,7 @@
       <p>Respondo em até 48 horas úteis.</p>
 
       <form id="contato-form" action="https://formspree.io/f/xbdwnjav" method="POST">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <input type="hidden" name="_subject" value="[Contato] Nova mensagem do site">
         <input type="hidden" name="origem" value="contato_page">
         <input type="hidden" name="publico" id="publico" value="">
@@ -659,5 +660,15 @@
       });
     })();
   </script>
+<script id="rn-eventos">
+(function(){
+  // Eventos prontos para Google Analytics (dataLayer/gtag) e Pixel (fbq). Sem essas ferramentas instaladas, nada é enviado.
+  window.rnEvento=function(n,d){try{d=d||{};d.pagina=location.pathname;d.canal=window.rnCanal||'direto';(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:n},d));if(window.gtag)window.gtag('event',n,d);if(window.fbq)window.fbq('trackCustom',n,d);}catch(e){}};
+  var iniciadas={};
+  document.addEventListener('focusin',function(e){var f=e.target&&e.target.closest&&e.target.closest('form');if(f&&f.id&&!iniciadas[f.id]){iniciadas[f.id]=1;window.rnEvento('ficha_iniciada',{ficha:f.id});}});
+  document.addEventListener('submit',function(e){var f=e.target;if(f&&f.id)window.rnEvento('ficha_enviada',{ficha:f.id});},true);
+  document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(a)window.rnEvento('clique_whatsapp',{botao:(a.id||a.textContent||'').trim().slice(0,60)});},true);
+})();
+</script>
 </body>
 </html>
