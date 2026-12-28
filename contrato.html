@@ -616,7 +616,7 @@
   </nav>
 
   <div class="page-header">
-    <p class="page-eyebrow">Revisão de contratos · empresas e redes</p>
+    <p class="page-eyebrow">Para sócios, diretores e gestores de empresas e&nbsp;redes</p>
     <h1 class="page-title">Seu fornecedor já mandou o reajuste.<br><em>Você vai pagar sem abrir o&nbsp;contrato?</em></h1>
     <p class="page-desc">Em 15 minutos, eu abro 1 contrato seu com você e mostro onde o dinheiro está escapando: reajuste sem conta aberta, cláusula que só protege o fornecedor, preço que ninguém cota há anos. Sem custo e sem compromisso de contratar.</p>
   </div>
@@ -715,6 +715,10 @@
   <section class="cm-sec cm-faq" aria-label="Perguntas frequentes">
     <h2>Antes de preencher</h2>
     <details><summary>Quanto custa?</summary><p>A conversa de 15 minutos não custa nada. Se fizer sentido seguir, a revisão dos 5 maiores contratos tem valor fixo de R$&nbsp;3.500 (metade na assinatura, metade na entrega do mapa) mais 20% da economia implementada e paga, por 12 meses em cada contrato.</p></details>
+    <details><summary>Como são calculados os 20%?</summary><p>A base é a média do que a empresa pagou ao fornecedor nos 3 meses antes da negociação. A economia é a diferença entre essa média e o que passa a pagar depois, comprovada nas notas. Eu fico com 20% dessa diferença, por 12 meses em cada contrato. Se o preço não cair, não existe parte&nbsp;variável.</p></details>
+    <details><summary>E se não houver economia?</summary><p>Aí os 20% não existem. O fixo de R$&nbsp;3.500 paga o mapa, o plano e a negociação conduzida dentro do limite que você aprova. Ninguém sério garante economia, e eu não&nbsp;garanto.</p></details>
+    <details><summary>Quanto isso toma da minha equipe?</summary><p>Pouco. Alguém me manda os contratos e as notas dos últimos 3 meses de cada fornecedor, e você aprova por escrito o limite de cada negociação. Cotação, conta e conversa com o fornecedor ficam&nbsp;comigo.</p></details>
+    <details><summary>O fornecedor fica sabendo antes?</summary><p>Não. Eu só falo com o fornecedor depois que você aprova o plano e o limite por&nbsp;escrito.</p></details>
     <details><summary>Quanto tempo leva?</summary><p>A ficha, 2 minutos. A conversa, 15 minutos. A revisão completa dos 5 contratos, 30 dias.</p></details>
     <details><summary>Preciso mandar o contrato antes?</summary><p>Não. Na conversa você abre 1 contrato comigo, ou só me diz o nome do fornecedor que mais te preocupa.</p></details>
     <details><summary>Quem me chama depois da ficha?</summary><p>Eu, Reginaldo, pelo WhatsApp. Não tem vendedor no meio.</p></details>
@@ -778,7 +782,7 @@
     function zapComRespostas(fd) {
       var nome = String(fd.get('nome') || '').trim(), empresa = String(fd.get('empresa') || '').trim();
       var msg = 'CONTRATO\nReginaldo, tudo bem? Sou ' + (nome.split(' ')[0] || nome) + ', da ' + empresa +
-        '. Preenchi a ficha na página e quero escolher o horário para abrir 1 contrato em 15&nbsp;minutos.\n\n' +
+        '. Preenchi a ficha na página e quero escolher o horário para abrir 1 contrato em 15 minutos.\n\n' +
         'Cargo: ' + fd.get('cargo') + '\nQuem cuida das compras: ' + fd.get('compras') +
         '\nUnidades: ' + fd.get('unidades') + '\nContratos que mais pesam: ' + (fd.getAll('pesam').join(', ') || 'não marcou') +
         '\nSoma mensal: ' + fd.get('faixa') + '\nRenova ou pede reajuste em 90 dias: ' + fd.get('renova') +
