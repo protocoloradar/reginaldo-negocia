@@ -860,7 +860,7 @@
     function etapa(nodes,tipo){var s=document.createElement('div');s.className='fx-step';s.setAttribute('data-tipo',tipo);nodes.forEach(function(n){s.appendChild(n);});qs.push(s);}
     function rotulo(inp){var l=document.createElement('p');l.className='ct-q';l.textContent=inp.placeholder;return l;}
     while(i<kids.length){var k=kids[i];
-      if(k.tagName==='INPUT'&&k.type==='hidden'){i++;continue;}
+      if(k.tagName==='INPUT'&&(k.type==='hidden'||k.name==='_gotcha')){i++;continue;}
       if(k.tagName==='H3'||(k.tagName==='P'&&k.classList.contains('sub'))){intro.push(k);i++;continue;}
       if(k.classList.contains('ct-row')){[].slice.call(k.querySelectorAll('input')).forEach(function(inp){etapa([rotulo(inp),inp],'texto');});k.parentNode.removeChild(k);i++;continue;}
       if(k.tagName==='INPUT'){etapa([rotulo(k),k],'texto');i++;continue;}
