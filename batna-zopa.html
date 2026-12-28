@@ -37,8 +37,8 @@
       --ouro-dark: #A68A3C;
       --noir: #0A0A0A;
       --text-primary: #F0F2F5;
-      --text-secondary: rgba(240, 242, 245, 0.75);
-      --text-muted: rgba(240, 242, 245, 0.55);
+      --text-secondary: rgba(240, 242, 245, 0.84);
+      --text-muted: rgba(240, 242, 245, 0.72);
       --border: rgba(201, 168, 76, 0.15);
       --border-hover: rgba(201, 168, 76, 0.4);
       --glass: rgba(11, 29, 46, 0.85);
@@ -514,6 +514,7 @@
     .ponte .btn { display: inline-block; }
   </style>
   <style id="rn-ajustes">
+    body { font-variant-numeric: lining-nums; }
     .nav-links a, nav .logo { white-space: nowrap; }
     @media (max-width: 1240px) {
       .nav-links { display: none; }
@@ -597,6 +598,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <style id="rn-icones">.calc-card-icon.icon-num{font-family:'Inter',sans-serif;font-size:.95rem!important;font-weight:600;color:var(--ouro);letter-spacing:.14em;font-variant-numeric:lining-nums}</style>
 </head>
 <body>
 
@@ -615,20 +617,20 @@
   </nav>
 
   <div class="page-header">
-    <p class="page-eyebrow">⚖️ Calculadora BATNA/ZOPA</p>
-    <h1 class="page-title">Mapeie seu <em>poder de barganha</em> antes de&nbsp;negociar.</h1>
-    <p class="page-desc">Quem conhece seus limites antes da conversa não precisa descobri-los durante ela.</p>
+    <p class="page-eyebrow">Calculadora BATNA/ZOPA</p>
+    <h1 class="page-title">Mapeie seu <em>poder&nbsp;de&nbsp;barganha</em> antes&nbsp;de&nbsp;negociar.</h1>
+    <p class="page-desc">Quem conhece seus limites antes da conversa não precisa descobri-los&nbsp;durante&nbsp;ela.</p>
   </div>
 
   <div class="calc-container">
     <div class="calc-card">
       <div class="calc-card-header">
-        <span class="calc-card-icon">🎯</span>
+        <span class="calc-card-icon icon-num">01</span>
         <span class="calc-card-title">Sua Posição</span>
       </div>
 
       <div class="form-group">
-        <label for="modo">Nesta negociação você está</label>
+        <label for="modo">Nesta negociação&nbsp;você&nbsp;está</label>
         <select id="modo" onchange="atualizarRotulos()">
           <option value="vender">Vendendo (quer o maior valor)</option>
           <option value="comprar">Comprando (quer o menor valor)</option>
@@ -636,41 +638,41 @@
       </div>
 
       <div class="form-group">
-        <label for="seu-alvo" id="lbl-alvo">Seu alvo (o valor que você quer fechar)</label>
+        <label for="seu-alvo" id="lbl-alvo">Seu alvo (o valor que você&nbsp;quer&nbsp;fechar)</label>
         <input type="number" id="seu-alvo" placeholder="Ex: 150000">
-        <div class="hint" id="hint-alvo">O valor ideal. É a sua primeira oferta, não a posição final.</div>
+        <div class="hint" id="hint-alvo">O valor ideal. É a sua primeira oferta, não a&nbsp;posição&nbsp;final.</div>
       </div>
 
       <div class="form-group">
-        <label for="seu-limite" id="lbl-limite">Seu limite (o mínimo que você aceita)</label>
+        <label for="seu-limite" id="lbl-limite">Seu limite (o mínimo que&nbsp;você&nbsp;aceita)</label>
         <input type="number" id="seu-limite" placeholder="Ex: 120000">
-        <div class="hint" id="hint-limite">Abaixo disso, é melhor não fechar.</div>
+        <div class="hint" id="hint-limite">Abaixo disso, é melhor&nbsp;não&nbsp;fechar.</div>
       </div>
 
       <div class="form-group">
-        <label for="seu-batna">Sua melhor alternativa se não fechar (BATNA), em valor</label>
+        <label for="seu-batna">Sua melhor alternativa se não fechar&nbsp;(BATNA),&nbsp;em&nbsp;valor</label>
         <input type="number" id="seu-batna" placeholder="Ex: 110000">
-        <div class="hint" id="hint-batna">Quanto vale a sua melhor opção fora desta negociação.</div>
+        <div class="hint" id="hint-batna">Quanto vale a sua melhor opção fora&nbsp;desta&nbsp;negociação.</div>
       </div>
     </div>
 
     <div class="calc-card">
       <div class="calc-card-header">
-        <span class="calc-card-icon">🔍</span>
-        <span class="calc-card-title">Estimativa do Outro Lado</span>
+        <span class="calc-card-icon icon-num">02</span>
+        <span class="calc-card-title">Estimativa do&nbsp;Outro&nbsp;Lado</span>
       </div>
 
       <div class="form-group">
-        <label for="limite-deles" id="lbl-deles">Limite deles (o máximo que pagariam)</label>
+        <label for="limite-deles" id="lbl-deles">Limite deles (o máximo&nbsp;que&nbsp;pagariam)</label>
         <input type="number" id="limite-deles" placeholder="Ex: 180000">
-        <div class="hint" id="hint-deles">Sua melhor estimativa do ponto em que eles preferem não fechar.</div>
+        <div class="hint" id="hint-deles">Sua melhor estimativa do ponto em que eles preferem&nbsp;não&nbsp;fechar.</div>
       </div>
     </div>
 
     <button class="btn btn-primary calc-btn" onclick="calcular()">Calcular →</button>
 
     <div class="result-panel" id="resultado">
-      <div class="result-title">Mapa da sua negociação</div>
+      <div class="result-title">Mapa da&nbsp;sua&nbsp;negociação</div>
 
       <div class="result-grid">
         <div class="result-item">
@@ -682,7 +684,7 @@
           <div class="result-item-value" id="zopa-max">—</div>
         </div>
         <div class="result-item">
-          <div class="result-item-label">Seu poder de barganha</div>
+          <div class="result-item-label">Seu poder&nbsp;de&nbsp;barganha</div>
           <div class="result-item-value" id="poder">—</div>
         </div>
         <div class="result-item">
@@ -692,15 +694,15 @@
       </div>
 
       <div class="zopa-bar">
-        <div class="zopa-label">Zona de Acordo Possível (ZOPA)</div>
+        <div class="zopa-label">Zona de Acordo&nbsp;Possível&nbsp;(ZOPA)</div>
         <div class="zopa-track" id="zopa-track"></div>
       </div>
 
       <div class="analysis" id="analise"></div>
 
       <div class="ponte">
-        <p>Você acabou de mapear uma negociação real. Agora imagina o seu time comercial fazendo isso antes de cada venda grande do mês, treinado por quem passou 19 anos do lado de quem compra.</p>
-        <a href="/para-empresas.html#treinamento" class="btn btn-primary">Treinamento comercial para o meu time</a>
+        <p>Você acabou de mapear uma negociação real. Agora imagina o seu time comercial fazendo isso antes de cada venda grande do mês, treinado por quem passou 19 anos do lado de&nbsp;quem&nbsp;compra.</p>
+        <a href="/para-empresas.html#treinamento" class="btn btn-primary">Treinamento comercial para o&nbsp;meu&nbsp;time</a>
       </div>
     </div>
   </div>
@@ -709,22 +711,22 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="/" class="logo">Reginaldo <span>Negocia</span></a>
-        <p>Presença, leitura e posicionamento na prática. Para quem precisa decidir, vender, comprar e negociar com mais controle.</p>
+        <p><strong style="color:#CFAE70;font-weight:600">Quem decide não diz sim&nbsp;por&nbsp;medo.</strong><br>Decisão, postura e negociação no&nbsp;trabalho&nbsp;e&nbsp;na&nbsp;vida.</p>
         <img src="/assinatura-dourada.png" alt="Assinatura de Reginaldo D'Elboux Lourenço" width="220" height="62" loading="lazy" style="display:block;margin-top:18px;max-width:220px;height:auto;">
       </div>
       <div class="footer-col">
         <h4>Ferramentas</h4>
         <ul>
-          <li><a href="/arena.html">Arena do Negociador</a></li>
+          <li><a href="/arena.html">Arena&nbsp;do&nbsp;Negociador</a></li>
           <li><a href="/batna-zopa.html">Calculadora BATNA/ZOPA</a></li>
           <li><a href="/prep-ia.html">Prep Estratégico</a></li>
-          <li><a href="/kit.html">Kit de Decisão</a></li>
+          <li><a href="/kit.html">Kit&nbsp;de&nbsp;Decisão</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Páginas</h4>
         <ul>
-          <li><a href="/contrato.html">Revisão de contratos</a></li>
+          <li><a href="/contrato.html">Revisão&nbsp;de&nbsp;contratos</a></li>
           <li><a href="/para-empresas.html">Para empresas</a></li>
           <li><a href="/presenca.html">Programa Presença</a></li>
           <li><a href="/sobre.html">Sobre</a></li>
@@ -736,17 +738,15 @@
         <h4>Conecte-se</h4>
         <ul>
           <li><a href="https://instagram.com/reginaldonegocia" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.linkedin.com/in/reginaldonegocia" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a href="https://youtube.com/@reginaldonegocia" target="_blank" rel="noopener">YouTube</a></li>
           <li><a href="https://wa.me/5511947909315" target="_blank" rel="noopener">WhatsApp</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2026 Reginaldo Negocia. Todos os direitos reservados.</p>
+      <p>© 2026 Reginaldo Negocia. Todos os&nbsp;direitos&nbsp;reservados.</p>
       <div class="footer-social">
         <a href="https://instagram.com/reginaldonegocia" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.linkedin.com/in/reginaldonegocia" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://youtube.com/@reginaldonegocia" target="_blank" rel="noopener">YouTube</a>
       </div>
     </div>
@@ -833,5 +833,15 @@
       document.getElementById('resultado').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   </script>
+<script id="rn-eventos">
+(function(){
+  // Eventos prontos para Google Analytics (dataLayer/gtag) e Pixel (fbq). Sem essas ferramentas instaladas, nada é enviado.
+  window.rnEvento=function(n,d){try{d=d||{};d.pagina=location.pathname;d.canal=window.rnCanal||'direto';(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:n},d));if(window.gtag)window.gtag('event',n,d);if(window.fbq)window.fbq('trackCustom',n,d);}catch(e){}};
+  var iniciadas={};
+  document.addEventListener('focusin',function(e){var f=e.target&&e.target.closest&&e.target.closest('form');if(f&&f.id&&!iniciadas[f.id]){iniciadas[f.id]=1;window.rnEvento('ficha_iniciada',{ficha:f.id});}});
+  document.addEventListener('submit',function(e){var f=e.target;if(f&&f.id)window.rnEvento('ficha_enviada',{ficha:f.id});},true);
+  document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(a)window.rnEvento('clique_whatsapp',{botao:(a.id||a.textContent||'').trim().slice(0,60)});},true);
+})();
+</script>
 </body>
 </html>

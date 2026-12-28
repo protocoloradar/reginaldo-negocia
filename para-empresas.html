@@ -10,12 +10,12 @@
   </script>
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Revisão de contratos de fornecedores, Gerente de Compras sob demanda, palestras e treinamento comercial para empresas médias. 19 anos do lado de quem decide a compra.">
+  <meta name="description" content="Revisão dos 5 maiores contratos de fornecedores, palestras, treinamento comercial e, depois da revisão, Gerente de Compras sob demanda. Para empresas e redes com contratos recorrentes de fornecedores. 19 anos do lado de quem decide a compra.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Reginaldo Negocia">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Para empresas | Reginaldo Negocia">
-  <meta property="og:description" content="Revisão de contratos de fornecedores, Gerente de Compras sob demanda, palestras e treinamento comercial para empresas médias. 19 anos do lado de quem decide a compra.">
+  <meta property="og:description" content="Revisão dos 5 maiores contratos de fornecedores, palestras, treinamento comercial e, depois da revisão, Gerente de Compras sob demanda. Para empresas e redes com contratos recorrentes de fornecedores. 19 anos do lado de quem decide a compra.">
   <meta property="og:url" content="https://reginaldonegocia.com.br/para-empresas">
   <meta property="og:image" content="https://reginaldonegocia.com.br/og.jpg">
   <meta property="og:image:width" content="1200">
@@ -37,8 +37,8 @@
       --ouro-dark: #A68A3C;
       --noir: #0A0A0A;
       --text-primary: #F0F2F5;
-      --text-secondary: rgba(240, 242, 245, 0.75);
-      --text-muted: rgba(240, 242, 245, 0.55);
+      --text-secondary: rgba(240, 242, 245, 0.84);
+      --text-muted: rgba(240, 242, 245, 0.72);
       --border: rgba(201, 168, 76, 0.15);
       --border-hover: rgba(201, 168, 76, 0.4);
       --glass: rgba(11, 29, 46, 0.85);
@@ -365,7 +365,7 @@
     .emp-container { max-width: 1100px; margin: 0 auto 6rem; padding: 0 4%; }
     .provas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 4px; margin-bottom: 5rem; }
     .prova { background: var(--petroleo); padding: 2rem 1.2rem; text-align: center; }
-    .prova strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 600; color: var(--ouro); line-height: 1.1; margin-bottom: .4rem; }
+    .prova strong { display: block; font-family: 'Inter', sans-serif; font-size: 2.05rem; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; color: var(--ouro); line-height: 1.1; margin-bottom: .4rem; }
     .prova span { font-size: .8rem; color: var(--text-secondary); line-height: 1.5; }
     .ofertas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 5rem; }
     .oferta { display: flex; flex-direction: column; padding: 2.5rem 2rem; background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 4px; scroll-margin-top: 7rem; transition: var(--transition); }
@@ -432,6 +432,16 @@
     }
   </style>
   <style id="rn-ajustes">
+    body { font-variant-numeric: lining-nums; }
+    .emp-container { min-width: 0; width: 100%; }
+    .oferta { min-width: 0; }
+    .oferta .btn { white-space: normal; text-align: center; }
+    @media (max-width: 1024px) { .ofertas, .ofertas.dois { grid-template-columns: minmax(0, 1fr); } }
+    .provas > * { min-width: 0; }
+    .prova span { color: #CBD5E1; }
+    .prova { padding: 2rem 1.4rem; }
+    .prova strong { font-size: clamp(1.45rem, 1.7vw, 1.6rem); }
+    @media (max-width: 560px) { .provas { grid-template-columns: 1fr; } .prova strong { font-size: 1.85rem; } }
     .nav-links a, nav .logo { white-space: nowrap; }
     @media (max-width: 1240px) {
       .nav-links { display: none; }
@@ -533,120 +543,123 @@
 
   <div class="page-header">
     <p class="page-eyebrow">Para empresas</p>
-    <h1 class="page-title">Sua empresa paga mais do que precisa<br><em>aos mesmos&nbsp;fornecedores.</em></h1>
-    <p class="pe-cta-topo"><a href="/contrato.html" class="btn btn-primary">Abrir 1 contrato em 15 minutos</a></p>
-    <p class="page-desc">Não por descuido: ninguém tem tempo de abrir os contratos. Eu entro, abro os que mais pesam e negocio com o fornecedor dentro do limite que você aprova. 19 anos em Compras, do lado de quem decide a contratação.</p>
+    <h1 class="page-title">Sua empresa paga mais do que precisa<br><em>aos&nbsp;mesmos&nbsp;fornecedores.</em></h1>
+    <p class="pe-cta-topo"><a href="/contrato.html" class="btn btn-primary">Abrir 1 contrato&nbsp;em&nbsp;15&nbsp;minutos</a></p>
+    <p class="page-desc">Não por descuido: ninguém tem tempo de abrir os contratos. Eu entro, abro os que mais pesam e negocio com o fornecedor dentro do limite que você aprova. 19 anos em Compras, do lado de quem decide&nbsp;a&nbsp;contratação.</p>
   </div>
 
   <div class="emp-container">
     <div class="provas">
-      <div class="prova"><strong>19 anos</strong><span>do lado de quem decide a compra</span></div>
-      <div class="prova"><strong>R$ 2 bi</strong><span>negociados ao longo da carreira</span></div>
-      <div class="prova"><strong>R$ 36 mi</strong><span>de economia numa única operação de telecom</span></div>
-      <div class="prova"><strong>15 pessoas</strong><span>na equipe que liderei em três regiões do país</span></div>
+      <div class="prova"><strong>19&nbsp;anos</strong><span>do lado de&nbsp;quem&nbsp;decide&nbsp;a&nbsp;compra</span></div>
+      <div class="prova"><strong>R$&nbsp;2&nbsp;bilhões</strong><span>negociados ao&nbsp;longo&nbsp;da&nbsp;carreira</span></div>
+      <div class="prova"><strong>R$&nbsp;36&nbsp;milhões</strong><span>de economia numa única&nbsp;operação&nbsp;de&nbsp;telecom</span></div>
+      <div class="prova"><strong>15&nbsp;pessoas</strong><span>na equipe que liderei em três&nbsp;regiões&nbsp;do&nbsp;país</span></div>
     </div>
 
     <section class="mesa" id="primeiro-passo">
-      <p class="etapa">Primeiro passo · sem custo</p>
+      <p class="etapa">Primeiro passo ·&nbsp;sem&nbsp;custo</p>
       <h2>1 contrato aberto em <em>15 minutos.</em></h2>
-      <p class="mesa-intro">Você traz o contrato que mais pesa no caixa. Eu abro com você, na tela, e mostro onde o dinheiro está escapando: reajuste sem conta aberta, multa de saída, renovação automática, preço que ninguém cota há anos.</p>
+      <p class="mesa-intro">Você traz o contrato que mais&nbsp;pesa no caixa. Eu abro com você, na tela, e mostro onde o dinheiro está escapando: reajuste sem conta aberta, multa de saída, renovação automática, preço que ninguém cota&nbsp;há&nbsp;anos.</p>
       <div class="passos">
-        <div class="passo"><b>01</b><h4>Responde 5 perguntas</h4><p>Leva 1 minuto e já diz se a conversa vale o seu tempo.</p></div>
-        <div class="passo"><b>02</b><h4>Escolhe o horário</h4><p>15 minutos por vídeo, com o contrato aberto na tela.</p></div>
-        <div class="passo"><b>03</b><h4>Sai com a conta</h4><p>Quanto essa cláusula pode custar no próximo ano, com os seus números.</p></div>
+        <div class="passo"><b>01</b><h4>Responde&nbsp;11&nbsp;perguntas</h4><p>Leva 2 minutos e já diz se a conversa vale o&nbsp;seu&nbsp;tempo.</p></div>
+        <div class="passo"><b>02</b><h4>Escolhe&nbsp;o&nbsp;horário</h4><p>15 minutos por vídeo, com o contrato aberto&nbsp;na&nbsp;tela.</p></div>
+        <div class="passo"><b>03</b><h4>Sai com&nbsp;a&nbsp;conta</h4><p>Quanto essa cláusula pode custar no próximo ano, com os&nbsp;seus&nbsp;números.</p></div>
       </div>
-      <p class="mesa-nota"><a href="/contrato.html" class="btn btn-primary">Abrir 1 contrato em 15 minutos</a></p>
+      <p class="mesa-nota"><a href="/contrato.html" class="btn btn-primary">Abrir 1 contrato&nbsp;em&nbsp;15&nbsp;minutos</a></p>
     </section>
 
     <div class="ofertas dois">
       <div class="oferta" id="revisao">
         <p class="etapa">30 dias</p>
-        <h2>Revisão dos contratos que mais pesam</h2>
-        <p class="para">Para empresa média com contratos recorrentes de fornecedores e ninguém negociando de forma contínua.</p>
-        <p>Eu abro até 5 contratos, entrego o mapa do que está vazando e conduzo a negociação com cada fornecedor, dentro do limite que você aprova antes.</p>
+        <h2>Revisão dos contratos que&nbsp;mais&nbsp;pesam</h2>
+        <p class="para">Para empresa ou rede com contratos recorrentes de fornecedores e ninguém negociando de&nbsp;forma&nbsp;contínua.</p>
+        <p>Eu abro até 5 contratos, entrego o mapa do que está vazando e conduzo a negociação com cada fornecedor, dentro do limite que você&nbsp;aprova&nbsp;antes.</p>
         <ul>
-          <li>Mapa dos contratos em até 10 dias, com a base de cálculo documentada</li>
-          <li>Plano de negociação com ordem, argumento e limite de cada fechamento</li>
+          <li>Mapa dos contratos em até 10 dias, com a base de&nbsp;cálculo&nbsp;documentada</li>
+          <li>Plano de negociação com ordem, argumento e limite de&nbsp;cada&nbsp;fechamento</li>
           <li>Negociação conduzida por mim em até 30 dias; quem assina o aditivo é a sua empresa</li>
-          <li>Parte fixa mais 20% da economia comprovada, só sobre o que foi implementado e pago</li>
+          <li>R$&nbsp;3.500 fixos mais 20% da economia comprovada, só sobre o que foi implementado&nbsp;e&nbsp;pago</li>
         </ul>
-        <a href="/contrato.html" class="btn btn-primary">Começar pelo contrato que mais pesa</a>
+        <a href="/contrato.html" class="btn btn-primary">Começar pelo contrato&nbsp;que&nbsp;mais&nbsp;pesa</a>
       </div>
       <div class="oferta" id="gerente">
-        <p class="etapa">Mensal · mínimo de 3 meses</p>
-        <h2>Gerente de Compras sob demanda</h2>
-        <p class="para">Para empresa sem gerente de Compras, onde o dono, o financeiro ou o administrativo cuida das compras.</p>
-        <p>1 ou 2 dias por semana dentro da sua empresa: contratos, cotações, fornecedores e a rotina de Compras funcionando, sem contratar um gerente fixo.</p>
+        <p class="etapa">Segundo passo, depois da revisão · mensal, mínimo de&nbsp;3&nbsp;meses</p>
+        <h2>Gerente de Compras&nbsp;sob&nbsp;demanda</h2>
+        <p class="para">Para empresa sem gerente de Compras, onde o dono, o financeiro ou o administrativo cuida&nbsp;das&nbsp;compras.</p>
+        <p>1 ou 2 dias por semana dentro da sua empresa: contratos, cotações, fornecedores e a rotina de Compras funcionando, sem contratar um&nbsp;gerente&nbsp;fixo.</p>
         <ul>
-          <li>Contratos e renovações com data e responsável</li>
-          <li>Cotação de verdade nos itens que mais pesam</li>
-          <li>Fornecedor cobrado por prazo, preço e qualidade</li>
-          <li>Relatório mensal do que foi negociado</li>
+          <li>Contratos e renovações com data&nbsp;e&nbsp;responsável</li>
+          <li>Cotação de verdade nos itens que&nbsp;mais&nbsp;pesam</li>
+          <li>Fornecedor cobrado por prazo, preço&nbsp;e&nbsp;qualidade</li>
+          <li>Relatório mensal do que&nbsp;foi&nbsp;negociado</li>
         </ul>
-        <a href="https://wa.me/5511947909315?text=GERENTE%3A%20quero%20conversar%20sobre%20Gerente%20de%20Compras%20sob%20demanda." target="_blank" rel="noopener" class="btn btn-outline">Conversar sobre o Gerente</a>
+        <a href="https://wa.me/5511947909315?text=GERENTE%3A%20quero%20conversar%20sobre%20Gerente%20de%20Compras%20sob%20demanda." target="_blank" rel="noopener" class="btn btn-outline">Conversar sobre&nbsp;o&nbsp;Gerente</a>
       </div>
 
     </div>
 
     <div class="pt" id="palestras">
-      <p class="etapa">Para eventos e equipes</p>
+      <p class="etapa">Para eventos&nbsp;e&nbsp;equipes</p>
       <h2 class="bloco-titulo">Palestras e <em>treinamento comercial</em></h2>
       <div class="pt-nav">
         <a href="#palestra" class="btn btn-outline">Palestra</a>
-        <a href="#treinamento" class="btn btn-primary">Treinamento comercial</a>
+        <a href="#treinamento" class="btn btn-primary">Treinamento&nbsp;comercial</a>
       </div>
       <div class="ofertas dois">
         <div class="oferta" id="palestra">
-          <p class="etapa">Para eventos e lideranças</p>
+          <p class="etapa">Para eventos&nbsp;e&nbsp;lideranças</p>
           <h2>Palestra</h2>
-          <p class="para">Para convenções de vendas, encontros de Compras, associações e lideranças.</p>
-          <p>Para quem vende: como o comprador decide antes do preço, o que ele percebe na primeira reunião e por que a melhor proposta nem sempre ganha. Para quem compra: como ler o vendedor, não ceder cedo e usar o poder que a posição já tem. Para líderes: como segurar gente pelo respeito, não pela marra.</p>
+          <p class="para">Para convenções de vendas, encontros de Compras, associações&nbsp;e&nbsp;lideranças.</p>
+          <p>Para quem vende: como o comprador decide antes do preço, o que ele percebe na primeira reunião e por que a melhor proposta nem sempre ganha. Para quem compra: como ler o vendedor, não ceder cedo e usar o poder que a posição já tem. Para líderes: como segurar gente pelo respeito, não&nbsp;pela&nbsp;marra.</p>
           <ul>
-            <li>Tema ajustado ao público do evento</li>
-            <li>Presencial ou online</li>
-            <li>Duração combinada com a organização</li>
+            <li>Tema ajustado ao público&nbsp;do&nbsp;evento</li>
+            <li>Presencial&nbsp;ou&nbsp;online</li>
+            <li>Duração combinada com&nbsp;a&nbsp;organização</li>
           </ul>
-          <a href="/contato.html?tipo=palestra" class="btn btn-outline">Quero uma palestra</a>
+          <a href="/contato.html?tipo=palestra" class="btn btn-outline">Quero&nbsp;uma&nbsp;palestra</a>
         </div>
         <div class="oferta" id="treinamento">
-          <p class="etapa">Para o time comercial</p>
-          <h2>Treinamento comercial</h2>
-          <p class="para">Para dono, diretor e gestor comercial que não quer ver o time baixar preço para fechar.</p>
-          <p>O que o time aprende:</p>
+          <p class="etapa">Para o&nbsp;time&nbsp;comercial</p>
+          <h2>Treinamento&nbsp;comercial</h2>
+          <p class="para">Para dono, diretor e gestor comercial que não quer ver o time baixar preço&nbsp;para&nbsp;fechar.</p>
+          <p>O que o&nbsp;time&nbsp;aprende:</p>
           <ul>
-            <li>Segurar preço sem desconto rápido</li>
-            <li>Não mostrar desespero nos primeiros 30 segundos</li>
-            <li>Entender como o comprador decide antes do preço</li>
-            <li>Formato: presencial ou online, com escopo fechado antes da proposta</li>
+            <li>Segurar preço sem&nbsp;desconto&nbsp;rápido</li>
+            <li>Não mostrar desespero nos primeiros&nbsp;30&nbsp;segundos</li>
+            <li>Entender como o comprador decide antes&nbsp;do&nbsp;preço</li>
+            <li>Formato: presencial ou online, com escopo fechado antes&nbsp;da&nbsp;proposta</li>
           </ul>
-          <a href="https://wa.me/5511947909315?text=TREINO%3A%20quero%20esse%20treino%20no%20meu%20time." target="_blank" rel="noopener" class="btn btn-primary">Quero esse treino no meu time</a>
+          <a href="https://wa.me/5511947909315?text=TREINO%3A%20quero%20esse%20treino%20no%20meu%20time." target="_blank" rel="noopener" class="btn btn-primary">Quero esse treino&nbsp;no&nbsp;meu&nbsp;time</a>
         </div>
       </div>
     </div>
 
     <h2 class="bloco-titulo">Como <em>começa</em></h2>
     <div class="passos">
-      <div class="passo"><b>01</b><h4>Você abre 1 contrato comigo</h4><p>15 minutos, sem custo, pela página do contrato.</p></div>
-      <div class="passo"><b>02</b><h4>Recebe a proposta no mesmo dia</h4><p>Escopo, prazo e investimento por escrito, com validade de 7 dias.</p></div>
-      <div class="passo"><b>03</b><h4>Começa quando assinar</h4><p>Você me manda os contratos e o mapa chega em até 10 dias.</p></div>
+      <div class="passo"><b>01</b><h4>Você abre 1&nbsp;contrato&nbsp;comigo</h4><p>15 minutos, sem custo, pela página&nbsp;do&nbsp;contrato.</p></div>
+      <div class="passo"><b>02</b><h4>Recebe a proposta no&nbsp;mesmo&nbsp;dia</h4><p>Escopo, prazo e investimento por escrito, com validade de&nbsp;7&nbsp;dias.</p></div>
+      <div class="passo"><b>03</b><h4>Começa&nbsp;quando&nbsp;assinar</h4><p>Você me manda os contratos e o mapa chega em até&nbsp;10&nbsp;dias.</p></div>
     </div>
 
     <h2 class="bloco-titulo">Perguntas <em>frequentes</em></h2>
     <div class="faq">
-      <details><summary>Quanto custa?</summary><p>A revisão tem uma parte fixa e 20% da economia comprovada, só sobre o que foi implementado e pago, por 12 meses. O valor exato vem na proposta, no mesmo dia da conversa de 15 minutos.</p></details>
-      <details><summary>Você garante economia?</summary><p>Não. Ninguém sério garante. Eu garanto o mapa, o plano e a negociação conduzida dentro do limite que você aprova. Os 20% só existem se a economia existir.</p></details>
-      <details><summary>É serviço jurídico ou tributário?</summary><p>Não. É comercial: contrato, preço, cláusula e negociação. Lei e imposto continuam com o seu contador e o seu jurídico.</p></details>
-      <details><summary>Quem fala com o fornecedor?</summary><p>Eu conduzo a negociação, dentro do limite que você aprova por escrito antes. Quem assina o aditivo é a sua empresa.</p></details>
-      <details><summary>E se o fornecedor pedir reajuste por causa de imposto?</summary><p>A regra é a mesma: vale o que está assinado e ele tem que mostrar a conta. A parte tributária continua com o seu contador.</p></details>
-      <details><summary>A IA vai substituir quem negocia?</summary><p>Não vai substituir quem negocia. Vai substituir quem só repassa preço. A IA compara propostas e escreve o e-mail, mas não percebe a hesitação do outro lado nem sente o silêncio depois da proposta. Quando todo mundo tem a mesma informação na tela, decide quem lê o que não está na tela.</p></details>
+      <details><summary>Quanto custa?</summary><p>A revisão dos 5 maiores contratos tem valor fixo de R$&nbsp;3.500 (metade na assinatura, metade na entrega do mapa) mais 20% da economia comprovada, só sobre o que foi implementado e pago, por 12 meses em cada contrato. A conversa de 15 minutos não&nbsp;custa&nbsp;nada.</p></details>
+      <details><summary>Como são calculados&nbsp;os&nbsp;20%?</summary><p>A base é a média do que a empresa pagou ao fornecedor nos 3 meses antes da negociação. A economia é a diferença entre essa média e o que passa a pagar depois, comprovada nas notas. Eu fico com 20% dessa diferença, por 12 meses em cada contrato. Se o preço não cair, não&nbsp;existe&nbsp;parte&nbsp;variável.</p></details>
+      <details><summary>E se não&nbsp;houver&nbsp;economia?</summary><p>Aí os 20% não existem. O fixo de R$&nbsp;3.500 paga o mapa, o plano e a negociação conduzida dentro do limite que você aprova. Ninguém sério garante economia, e&nbsp;eu&nbsp;não&nbsp;garanto.</p></details>
+      <details><summary>Quanto isso toma&nbsp;da&nbsp;minha&nbsp;equipe?</summary><p>Pouco. Alguém me manda os contratos e as notas dos últimos 3 meses de cada fornecedor, e você aprova por escrito o limite de cada negociação. Cotação, conta e conversa com o&nbsp;fornecedor&nbsp;ficam&nbsp;comigo.</p></details>
+      <details><summary>O fornecedor fica&nbsp;sabendo&nbsp;antes?</summary><p>Não. Eu só falo com o fornecedor depois que você aprova o plano e o&nbsp;limite&nbsp;por&nbsp;escrito.</p></details>
+      <details><summary>É serviço jurídico&nbsp;ou&nbsp;tributário?</summary><p>Não. É comercial: contrato, preço, cláusula e negociação. Lei e imposto continuam com o seu contador e o&nbsp;seu&nbsp;jurídico.</p></details>
+      <details><summary>Quem fala com&nbsp;o&nbsp;fornecedor?</summary><p>Eu conduzo a negociação, dentro do limite que você aprova por escrito antes. Quem assina o aditivo é a&nbsp;sua&nbsp;empresa.</p></details>
+      <details><summary>E se o fornecedor pedir reajuste por&nbsp;causa&nbsp;de&nbsp;imposto?</summary><p>A regra é a mesma: vale o que está assinado e ele tem que mostrar a conta. A parte tributária continua com o&nbsp;seu&nbsp;contador.</p></details>
+      <details><summary>A IA vai substituir&nbsp;quem&nbsp;negocia?</summary><p>Não vai substituir quem negocia. Vai substituir quem só repassa preço. A IA compara propostas e escreve o e-mail, mas não percebe a hesitação do outro lado nem sente o silêncio depois da proposta. Quando todo mundo tem a mesma informação na tela, decide quem lê o que não está&nbsp;na&nbsp;tela.</p></details>
     </div>
 
     <div class="cta-section">
-      <h3>Qual contrato da sua empresa renova primeiro em 2027?</h3>
-      <p>Abra esse primeiro. 15 minutos, sem custo.</p>
+      <h3>Qual contrato da sua empresa renova primeiro&nbsp;em&nbsp;2027?</h3>
+      <p>Abra esse primeiro. 15 minutos,&nbsp;sem&nbsp;custo.</p>
       <div class="acoes">
-        <a href="/contrato.html" class="btn btn-primary">Abrir 1 contrato em 15 minutos</a>
-        <a href="https://wa.me/5511947909315?text=CONTRATO%3A%20quero%20abrir%201%20contrato%20em%2015%20minutos." target="_blank" rel="noopener" class="btn btn-outline">Falar no WhatsApp</a>
+        <a href="/contrato.html" class="btn btn-primary">Abrir 1 contrato&nbsp;em&nbsp;15&nbsp;minutos</a>
+        <a href="https://wa.me/5511947909315?text=CONTRATO%3A%20quero%20abrir%201%20contrato%20em%2015%20minutos." target="_blank" rel="noopener" class="btn btn-outline">Falar&nbsp;no&nbsp;WhatsApp</a>
       </div>
     </div>
   </div>
@@ -667,22 +680,22 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="/" class="logo">Reginaldo <span>Negocia</span></a>
-        <p>Presença, leitura e posicionamento na prática. Para quem precisa decidir, vender, comprar e negociar com mais controle.</p>
+        <p><strong style="color:#CFAE70;font-weight:600">Quem decide não diz sim&nbsp;por&nbsp;medo.</strong><br>Decisão, postura e negociação no&nbsp;trabalho&nbsp;e&nbsp;na&nbsp;vida.</p>
         <img src="/assinatura-dourada.png" alt="Assinatura de Reginaldo D'Elboux Lourenço" width="220" height="62" loading="lazy" style="display:block;margin-top:18px;max-width:220px;height:auto;">
       </div>
       <div class="footer-col">
         <h4>Ferramentas</h4>
         <ul>
-          <li><a href="/arena.html">Arena do Negociador</a></li>
+          <li><a href="/arena.html">Arena&nbsp;do&nbsp;Negociador</a></li>
           <li><a href="/batna-zopa.html">Calculadora BATNA/ZOPA</a></li>
           <li><a href="/prep-ia.html">Prep Estratégico</a></li>
-          <li><a href="/kit.html">Kit de Decisão</a></li>
+          <li><a href="/kit.html">Kit&nbsp;de&nbsp;Decisão</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Páginas</h4>
         <ul>
-          <li><a href="/contrato.html">Revisão de contratos</a></li>
+          <li><a href="/contrato.html">Revisão&nbsp;de&nbsp;contratos</a></li>
           <li><a href="/para-empresas.html">Para empresas</a></li>
           <li><a href="/presenca.html">Programa Presença</a></li>
           <li><a href="/sobre.html">Sobre</a></li>
@@ -694,20 +707,28 @@
         <h4>Conecte-se</h4>
         <ul>
           <li><a href="https://instagram.com/reginaldonegocia" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.linkedin.com/in/reginaldonegocia" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a href="https://youtube.com/@reginaldonegocia" target="_blank" rel="noopener">YouTube</a></li>
           <li><a href="https://wa.me/5511947909315" target="_blank" rel="noopener">WhatsApp</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2026 Reginaldo Negocia. Todos os direitos reservados.</p>
+      <p>© 2026 Reginaldo Negocia. Todos os&nbsp;direitos&nbsp;reservados.</p>
       <div class="footer-social">
         <a href="https://instagram.com/reginaldonegocia" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.linkedin.com/in/reginaldonegocia" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://youtube.com/@reginaldonegocia" target="_blank" rel="noopener">YouTube</a>
       </div>
     </div>
   </footer>
+<script id="rn-eventos">
+(function(){
+  // Eventos prontos para Google Analytics (dataLayer/gtag) e Pixel (fbq). Sem essas ferramentas instaladas, nada é enviado.
+  window.rnEvento=function(n,d){try{d=d||{};d.pagina=location.pathname;d.canal=window.rnCanal||'direto';(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:n},d));if(window.gtag)window.gtag('event',n,d);if(window.fbq)window.fbq('trackCustom',n,d);}catch(e){}};
+  var iniciadas={};
+  document.addEventListener('focusin',function(e){var f=e.target&&e.target.closest&&e.target.closest('form');if(f&&f.id&&!iniciadas[f.id]){iniciadas[f.id]=1;window.rnEvento('ficha_iniciada',{ficha:f.id});}});
+  document.addEventListener('submit',function(e){var f=e.target;if(f&&f.id)window.rnEvento('ficha_enviada',{ficha:f.id});},true);
+  document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(a)window.rnEvento('clique_whatsapp',{botao:(a.id||a.textContent||'').trim().slice(0,60)});},true);
+})();
+</script>
 </body>
 </html>
