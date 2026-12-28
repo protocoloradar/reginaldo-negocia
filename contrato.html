@@ -597,6 +597,12 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <style id="rn-num">
     body { font-variant-numeric: lining-nums; }
+    .nav-links a, nav .logo { white-space: nowrap; }
+    @media (max-width: 1240px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: block; }
+      .nav-links.open { display: flex; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 1.4rem; padding: 2rem 6%; background: var(--petroleo-dark, #06121C); border-bottom: 1px solid var(--border); }
+    }
   </style>
 </head>
 <body>
@@ -717,12 +723,12 @@
     <details><summary>Quanto custa?</summary><p>A conversa de 15 minutos não custa nada. Se fizer sentido seguir, a revisão dos 5 maiores contratos tem valor fixo de R$&nbsp;3.500 (metade na assinatura, metade na entrega do mapa) mais 20% da economia implementada e paga, por 12 meses em cada contrato.</p></details>
     <details><summary>Como são calculados os 20%?</summary><p>A base é a média do que a empresa pagou ao fornecedor nos 3 meses antes da negociação. A economia é a diferença entre essa média e o que passa a pagar depois, comprovada nas notas. Eu fico com 20% dessa diferença, por 12 meses em cada contrato. Se o preço não cair, não existe parte&nbsp;variável.</p></details>
     <details><summary>E se não houver economia?</summary><p>Aí os 20% não existem. O fixo de R$&nbsp;3.500 paga o mapa, o plano e a negociação conduzida dentro do limite que você aprova. Ninguém sério garante economia, e eu não&nbsp;garanto.</p></details>
-    <details><summary>Quanto isso toma da minha equipe?</summary><p>Pouco. Alguém me manda os contratos e as notas dos últimos 3 meses de cada fornecedor, e você aprova por escrito o limite de cada negociação. Cotação, conta e conversa com o fornecedor ficam&nbsp;comigo.</p></details>
+    <details><summary>Quanto isso toma da minha&nbsp;equipe?</summary><p>Pouco. Alguém me manda os contratos e as notas dos últimos 3 meses de cada fornecedor, e você aprova por escrito o limite de cada negociação. Cotação, conta e conversa com o fornecedor ficam&nbsp;comigo.</p></details>
     <details><summary>O fornecedor fica sabendo antes?</summary><p>Não. Eu só falo com o fornecedor depois que você aprova o plano e o limite por&nbsp;escrito.</p></details>
     <details><summary>Quanto tempo leva?</summary><p>A ficha, 2 minutos. A conversa, 15 minutos. A revisão completa dos 5 contratos, 30 dias.</p></details>
     <details><summary>Preciso mandar o contrato antes?</summary><p>Não. Na conversa você abre 1 contrato comigo, ou só me diz o nome do fornecedor que mais te preocupa.</p></details>
     <details><summary>Quem me chama depois da ficha?</summary><p>Eu, Reginaldo, pelo WhatsApp. Não tem vendedor no meio.</p></details>
-    <details><summary>O que acontece depois que eu envio?</summary><p>Se o perfil bate, o WhatsApp abre com as suas respostas e você escolhe o horário. Se não for o momento, a tela diz isso com clareza e o Kit de Decisão fica liberado, de graça.</p></details>
+    <details><summary>O que acontece depois que eu&nbsp;envio?</summary><p>Se o perfil bate, o WhatsApp abre com as suas respostas e você escolhe o horário. Se não for o momento, a tela diz isso com clareza e o Kit de Decisão fica liberado, de graça.</p></details>
     <details><summary>Isso substitui o meu jurídico?</summary><p>Não. A conversa é comercial: preço, reajuste, prazo e condição. Parecer jurídico ou tributário fica fora.</p></details>
   </section>
   <div class="cm-fixo"><a href="#ct-form" class="btn btn-primary">Avaliar 1 contrato em 15&nbsp;minutos</a></div>
