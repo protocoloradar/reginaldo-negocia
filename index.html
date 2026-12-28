@@ -763,6 +763,7 @@
     }
   </style>
   <style id="rn-ajustes">
+    body { font-variant-numeric: lining-nums; }
     .nav-links a, nav .logo { white-space: nowrap; }
     @media (max-width: 1240px) {
       .nav-links { display: none; }
@@ -849,8 +850,10 @@
 .prova-faixa{background:var(--petroleo-dark);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:34px 24px 22px}
 .prova-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .prova-grid div{display:flex;flex-direction:column;gap:6px}
-.prova-grid strong{font-family:'Cormorant Garamond',serif;font-size:2.3rem;color:var(--ouro);line-height:1}
-.prova-grid span{color:var(--text-secondary);font-size:.92rem;line-height:1.45}
+.prova-grid strong{font-family:'Inter',sans-serif;font-weight:600;font-size:2.05rem;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums;color:var(--ouro);line-height:1.05;white-space:nowrap}
+.prova-grid span{color:#CBD5E1;font-size:.92rem;line-height:1.45}
+@media (max-width:1100px){.prova-grid{grid-template-columns:1fr 1fr;max-width:760px}}
+@media (max-width:560px){.prova-grid{grid-template-columns:1fr;gap:18px}.prova-grid strong{font-size:1.85rem}}
 .prova-escopo{max-width:1180px;margin:16px auto 0;color:var(--text-muted);font-size:.8rem}
 .portas{padding:96px 24px 40px;max-width:1180px;margin:0 auto}
 .portas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
@@ -867,7 +870,7 @@
 .presenca-ponte-box p{color:var(--text-secondary);margin:0 0 22px}
 .kit-ferramentas{margin-top:14px;color:var(--text-muted);font-size:.88rem}
 .kit-ferramentas a{color:var(--ouro)}
-@media (max-width:900px){.hero-rosto .hero-grid{grid-template-columns:1fr;gap:28px}.hero-foto img{margin:0;max-width:260px}.prova-grid{grid-template-columns:1fr 1fr}.portas-grid{grid-template-columns:1fr}.porta h3{font-size:1.4rem}}
+@media (max-width:900px){.hero-rosto .hero-grid{grid-template-columns:1fr;gap:28px}.hero-foto img{margin:0;max-width:260px}.portas-grid{grid-template-columns:1fr}.porta h3{font-size:1.4rem}}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -917,9 +920,9 @@
 
   <section class="prova-faixa" aria-label="Números da trajetória">
     <div class="prova-grid">
-      <div><strong>R$&nbsp;2&nbsp;bi</strong><span>negociados em 19 anos de Compras</span></div>
-      <div><strong>R$&nbsp;36&nbsp;mi</strong><span>de economia numa única operação de&nbsp;telecom</span></div>
-      <div><strong>31,9%</strong><span>de economia na troca do fornecedor de embalagens, numa rede de food service com mais de 30 lojas</span></div>
+      <div><strong>R$&nbsp;2&nbsp;bilhões</strong><span>negociados em 19 anos de Compras</span></div>
+      <div><strong>R$&nbsp;36&nbsp;milhões</strong><span>de economia numa única operação de&nbsp;telecom</span></div>
+      <div><strong>31,9%</strong><span>de economia na troca do fornecedor de embalagens, em rede de 30+&nbsp;lojas</span></div>
       <div><strong>15&nbsp;pessoas</strong><span>na equipe que liderei em três regiões do&nbsp;país</span></div>
     </div>
     <p class="prova-escopo">Resultados da minha carreira em Compras, antes da consultoria.</p>
