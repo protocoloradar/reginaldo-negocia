@@ -33,7 +33,7 @@ exports.handler = async (event) => {
 <p>Uma dica antes de abrir: comece pelo Erro 1. Ele abre com uma cena que eu vivi do lado que decide: quando chegava só uma proposta, eu não tinha preço. Tinha a história que o vendedor contou.</p>
 <p>Se você tem uma conversa difícil ou uma negociação nos próximos dias, me chama no WhatsApp escrevendo <strong>KIT</strong> e me conta em poucas linhas o que está em jogo.</p>
 <p><a href="https://wa.me/5511947909315?text=KIT%3A%20Baixei%20o%20Kit%20de%20Decis%C3%A3o%20e%20quero%20te%20contar%20uma%20conversa%20que%20estou%20vivendo." style="display:inline-block;border:2px solid #C9A84C;color:#091D39;padding:10px 20px;text-decoration:none;font-weight:bold">Me chamar no WhatsApp</a></p>
-<p>Reginaldo<br>Reginaldo Negocia · @reginaldonegocia</p>
+<p>Reginaldo D'Elboux Lourenço<br>Quem decide não diz sim por medo.</p>
 </div>`;
   let enviado = false, avisado = false;
   try {
