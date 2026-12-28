@@ -13,6 +13,8 @@ exports.handler = async (event) => {
   if (!key || !sender) return json(200, { ok: true, enviado: false, motivo: 'brevo nao configurado' });
   let dados;
   try { dados = JSON.parse(event.body || '{}'); } catch (e) { return json(400, { ok: false }); }
+  // Anti-spam silencioso: campo escondido preenchido = robô. Responde como se tivesse dado certo e não envia nada.
+  if (dados && dados._gotcha) return json(200, { ok: true, enviado: false, avisado: true, qualificado: false });
   const email = String(dados.email || '').trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) return json(400, { ok: false });
   const canal = String(dados.canal || 'direto').slice(0, 80);

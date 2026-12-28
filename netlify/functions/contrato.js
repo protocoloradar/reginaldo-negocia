@@ -15,6 +15,8 @@ exports.handler = async (event) => {
   if (!key || !sender) return json(200, { ok: false, avisado: false, motivo: 'brevo nao configurado' });
   let d;
   try { d = JSON.parse(event.body || '{}'); } catch (e) { return json(400, { ok: false }); }
+  // Anti-spam silencioso: campo escondido preenchido = robô. Responde como se tivesse dado certo e não envia nada.
+  if (d && d._gotcha) return json(200, { ok: true, enviado: false, avisado: true, qualificado: false });
   const email = cut(d.email, 120).toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(400, { ok: false });
   const r = {
