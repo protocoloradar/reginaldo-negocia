@@ -30,7 +30,7 @@ exports.handler = async (event) => {
   // Arena: lista própria para a sequência de 3 e-mails do Código do Não (variável BREVO_LIST_ID_ARENA, opcional)
   if (origem === 'arena' && process.env.BREVO_LIST_ID_ARENA) listas.push(Number(process.env.BREVO_LIST_ID_ARENA));
   if (listas.length) contato.listIds = listas;
-  if (nome) contato.attributes = { FIRSTNAME: nome };
+  if (nome) contato.attributes = { NOME: nome };
   try {
     const rc = await fetch('https://api.brevo.com/v3/contacts', { method: 'POST', headers: h, body: JSON.stringify(contato) });
     // Se o atributo de nome não existir na conta, grava o contato sem ele
