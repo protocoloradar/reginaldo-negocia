@@ -511,8 +511,39 @@
     }
     .form-status { margin-top: 1rem; font-size: 0.85rem; color: var(--text-secondary); }
     .form-status a { color: var(--ouro); }
+
+    /* Código do Não: captura e oferta (02/01/2027) */
+    .captura-card h2 { font-family:'Cormorant Garamond', serif; font-size:2rem; color:var(--ouro); margin-bottom:.6rem; }
+    .captura-card p { color:var(--text-secondary); margin-bottom:1.4rem; line-height:1.6; }
+    .captura-form input[type=text], .captura-form input[type=email] { width:100%; padding:1rem 1.2rem; margin-bottom:.8rem; background:rgba(255,255,255,.05); border:1px solid var(--border); border-radius:4px; color:var(--text-primary); font-size:1rem; font-family:'Inter',sans-serif; }
+    .captura-form input:focus { outline:none; border-color:var(--ouro); }
+    .captura-form .lgpd { display:flex; gap:.6rem; align-items:flex-start; font-size:.8rem; color:var(--text-muted); margin:.4rem 0 1.2rem; text-align:left; }
+    .captura-form .lgpd a { color:var(--ouro); }
+    .captura-form button { width:100%; }
+    .oferta-cdn { margin-top:2.5rem; padding:2.2rem 2rem; border:2px solid var(--ouro); border-radius:6px; background:linear-gradient(180deg, rgba(201,168,76,.14), rgba(201,168,76,.04)); text-align:center; }
+    .oferta-cdn .selo { display:inline-block; font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--petroleo); background:var(--ouro); padding:.35rem .8rem; border-radius:2px; margin-bottom:1rem; font-weight:700; }
+    .oferta-cdn h3 { font-family:'Cormorant Garamond', serif; font-size:1.9rem; color:var(--text-primary); line-height:1.2; margin-bottom:.8rem; }
+    .oferta-cdn p { color:var(--text-secondary); max-width:540px; margin:0 auto 1.2rem; line-height:1.6; }
+    .oferta-cdn .preco { font-size:1rem; color:var(--text-secondary); margin-bottom:1.3rem; }
+    .oferta-cdn .preco s { color:var(--text-muted); }
+    .oferta-cdn .preco b { color:var(--ouro); font-size:1.6rem; }
+    .oferta-cdn .btn { display:inline-block; font-weight:700; }
+    .oferta-cdn .garantia { font-size:.78rem; color:var(--text-muted); margin-top:.9rem; }
   </style>
   <script>
+    // Código do Não: link da oferta de R$ 97 na Kiwify
+    window.LINK_CODIGO_NAO = 'https://pay.kiwify.com.br/GP7TX1a';
+    window.rnLinkCodigoNao = function () {
+      document.querySelectorAll('.js-codigo-nao').forEach(function (a) {
+        if (/^https?:/.test(window.LINK_CODIGO_NAO)) {
+          var u = new URL(window.LINK_CODIGO_NAO);
+          u.searchParams.set('utm_source', (window.rnCanal || 'direto').split('/')[0]);
+          u.searchParams.set('utm_medium', location.pathname.replace(/^\/|\.html$/g, '') || 'site');
+          a.href = u.toString();
+          a.addEventListener('click', function () { if (window.rnEvento) window.rnEvento('clique_codigo_nao', { origem: location.pathname }); });
+        } else { a.removeAttribute('href'); a.textContent = '[prévia] link da Kiwify entra aqui'; }
+      });
+    };
     // Envia formulários do Formspree sem sair da página
     // De onde a pessoa veio (primeira página da visita): utm_source ou site de origem
     window.rnCanal = (function () {
@@ -920,6 +951,44 @@
     }
 
     function renderResult() {
+      // Captura obrigatória antes do diagnóstico (Nome + E-mail)
+      app.innerHTML = `
+        <div class="question-card result-card captura-card">
+          <div class="result-score-label">10 cenários concluídos</div>
+          <h2>Seu diagnóstico está pronto.</h2>
+          <p>Coloque seu nome e seu e-mail para liberar o resultado na tela. Você também recebe o Kit de Decisão gratuito no seu e-mail.</p>
+          <form class="captura-form" id="captura-form">
+            <input type="text" name="nome" placeholder="Seu primeiro nome" required autocomplete="given-name">
+            <input type="email" name="email" placeholder="Seu melhor e-mail" required autocomplete="email">
+            <label class="lgpd"><input type="checkbox" required> <span>Concordo em receber o meu diagnóstico, o Kit de Decisão e comunicações sobre negociação. Li e aceito a <a href="/privacidade.html" target="_blank">Política de Privacidade</a>.</span></label>
+            <button type="submit" class="btn btn-primary">Liberar meu diagnóstico</button>
+          </form>
+        </div>
+      `;
+      const f = document.getElementById('captura-form');
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const b = f.querySelector('button'); b.disabled = true; b.textContent = 'Liberando...';
+        const fd = new FormData(f);
+        const dados = { nome: fd.get('nome'), email: fd.get('email'), canal: window.rnCanal, origem: 'arena', pagina: location.pathname, nivel: resultadoArena().percentage + '%' };
+        const formspree = function () {
+          const g = new FormData(); Object.keys(dados).forEach(function (k) { g.append(k, dados[k]); }); g.append('_subject', '[Arena] Novo diagnóstico · via ' + window.rnCanal);
+          return fetch('https://formspree.io/f/xbdwnjav', { method: 'POST', body: g, headers: { Accept: 'application/json' } }).catch(function () {});
+        };
+        fetch('/.netlify/functions/kit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) })
+          .then(function (r) { return r.json(); })
+          .then(function (j) { if (!(j && j.avisado)) return formspree(); })
+          .catch(formspree)
+          .then(function () { mostrarResultado(dados.nome); });
+      });
+    }
+
+    function resultadoArena() {
+      const maxScore = shuffledQuestions.reduce((sum, q) => sum + Math.max(...q.options.map(o => o.points)), 0);
+      return { percentage: Math.round((score / maxScore) * 100) };
+    }
+
+    function mostrarResultado(nome) {
       let title, desc, level;
       const maxScore = shuffledQuestions.reduce((sum, q) => sum + Math.max(...q.options.map(o => o.points)), 0);
       const percentage = Math.round((score / maxScore) * 100);
@@ -942,12 +1011,20 @@
         <div class="question-card result-card">
           <div class="result-score">${percentage}%</div>
           <div class="result-score-label">Nível de leitura</div>
-          <h2 class="result-title">${level}</h2>
+          <h2 class="result-title">${nome ? nome.trim().split(' ')[0] + ', ' : ''}${level}</h2>
           <p class="result-desc">${title} ${desc}</p>
           <div class="result-actions">
             <button class="btn btn-primary" onclick="startQuiz()">Refazer Arena</button>
             <a href="/batna-zopa.html" class="btn btn-outline">Calculadora BATNA/ZOPA</a>
             <a href="/kit.html" class="btn btn-outline">Baixar Kit Gratuito</a>
+          </div>
+          <div class="oferta-cdn">
+            <div class="selo">Só para quem fez a Arena</div>
+            <h3>Seu resultado mostrou onde você cede sob pressão.</h3>
+            <p>Você pode continuar perdendo dinheiro na próxima conversa ou pegar agora as 25 frases exatas que eu uso para virar o jogo: pedir aumento, barrar reajuste, segurar preço e dizer não sem pedir desculpa.</p>
+            <div class="preco">De <s>R$ 197</s> por <b>R$ 97</b> nesta página</div>
+            <a href="#" class="btn btn-primary js-codigo-nao" target="_blank" rel="noopener">Quero o Código do Não por R$&nbsp;97&nbsp;→</a>
+            <div class="garantia">Acesso na hora · Garantia de 7 dias · Uma única frase aplicada paga 10x esse valor</div>
           </div>
           <div class="ponte">
             <p>Esses padrões custam caro quando se repetem num time inteiro. Numa palestra para o seu time, eu mostro o que o outro lado enxerga e onde o poder vaza.</p>
@@ -955,6 +1032,7 @@
           </div>
         </div>
       `;
+      window.rnLinkCodigoNao();
     }
 
     renderStart();

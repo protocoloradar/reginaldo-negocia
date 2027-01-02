@@ -22,13 +22,24 @@ exports.handler = async (event) => {
   const pagina = String(dados.pagina || '').slice(0, 80);
   const h = { 'api-key': key, 'Content-Type': 'application/json', Accept: 'application/json' };
 
+  const nome = String(dados.nome || '').trim().slice(0, 60);
+  const nivel = String(dados.nivel || '').slice(0, 10);
   const contato = { email, updateEnabled: true };
-  if (process.env.BREVO_LIST_ID) contato.listIds = [Number(process.env.BREVO_LIST_ID)];
-  try { await fetch('https://api.brevo.com/v3/contacts', { method: 'POST', headers: h, body: JSON.stringify(contato) }); } catch (e) {}
+  const listas = [];
+  if (process.env.BREVO_LIST_ID) listas.push(Number(process.env.BREVO_LIST_ID));
+  // Arena: lista própria para a sequência de 3 e-mails do Código do Não (variável BREVO_LIST_ID_ARENA, opcional)
+  if (origem === 'arena' && process.env.BREVO_LIST_ID_ARENA) listas.push(Number(process.env.BREVO_LIST_ID_ARENA));
+  if (listas.length) contato.listIds = listas;
+  if (nome) contato.attributes = { FIRSTNAME: nome };
+  try {
+    const rc = await fetch('https://api.brevo.com/v3/contacts', { method: 'POST', headers: h, body: JSON.stringify(contato) });
+    // Se o atributo de nome não existir na conta, grava o contato sem ele
+    if (!rc.ok && contato.attributes) { delete contato.attributes; await fetch('https://api.brevo.com/v3/contacts', { method: 'POST', headers: h, body: JSON.stringify(contato) }); }
+  } catch (e) {}
 
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#1a1a1a;max-width:560px">
-<p>Oi, tudo bem?</p>
-<p>Aqui está o seu <strong>Kit de Decisão</strong>:</p>
+<p>${nome ? 'Oi, ' + nome.split(' ')[0].replace(/[<>&]/g, '') + ', tudo bem?' : 'Oi, tudo bem?'}</p>
+${origem === 'arena' ? '<p>Você terminou a Arena' + (nivel ? ' com ' + nivel.replace(/[<>&]/g, '') + ' de leitura' : '') + '. Junto com o resultado, fica aqui o seu <strong>Kit de Decisão</strong>, grátis:</p>' : '<p>Aqui está o seu <strong>Kit de Decisão</strong>:</p>'}
 <p><a href="${SITE}/kit-v2.pdf" style="display:inline-block;background:#C9A84C;color:#091D39;padding:12px 22px;text-decoration:none;font-weight:bold">Baixar o Kit</a></p>
 <p>Uma dica antes de abrir: comece pelo Erro 1. Ele abre com uma cena que eu vivi do lado que decide: quando chegava só uma proposta, eu não tinha preço. Tinha a história que o vendedor contou.</p>
 <p>Se você tem uma conversa difícil ou uma negociação nos próximos dias, me chama no WhatsApp escrevendo <strong>KIT</strong> e me conta em poucas linhas o que está em jogo.</p>
@@ -41,7 +52,7 @@ exports.handler = async (event) => {
       sender: { email: sender, name: 'Reginaldo Negocia' },
       replyTo: { email: process.env.BREVO_REPLY_TO || 'reginaldonegocia@gmail.com', name: 'Reginaldo Negocia' },
       to: [{ email }],
-      subject: 'Seu Kit de Decisão chegou',
+      subject: origem === 'arena' ? 'Seu resultado na Arena e o seu Kit de Decisão' : 'Seu Kit de Decisão chegou',
       htmlContent: html,
     }) });
     enviado = r.ok;
@@ -54,10 +65,10 @@ exports.handler = async (event) => {
       sender: { email: sender, name: 'Site Reginaldo Negocia' },
       replyTo: { email },
       to: [{ email: process.env.BREVO_NOTIFY_TO || 'reginaldonegocia@gmail.com' }],
-      subject: `[Kit de Decisão] Nova solicitação · via ${canal}`,
+      subject: origem === 'arena' ? `[Arena] Novo diagnóstico · via ${canal}` : `[Kit de Decisão] Nova solicitação · via ${canal}`,
       htmlContent: `<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6">
 <p><strong>Novo pedido do Kit de Decisão</strong></p>
-<p>E-mail: ${esc(email)}<br>Origem da visita: ${esc(canal)}<br>Formulário: ${esc(origem)}${pagina ? ' (' + esc(pagina) + ')' : ''}<br>Kit enviado por e-mail: ${enviado ? 'sim' : 'não'}</p></div>`,
+<p>${nome ? 'Nome: ' + esc(nome) + '<br>' : ''}E-mail: ${esc(email)}<br>${nivel ? 'Resultado na Arena: ' + esc(nivel) + '<br>' : ''}Origem da visita: ${esc(canal)}<br>Formulário: ${esc(origem)}${pagina ? ' (' + esc(pagina) + ')' : ''}<br>Kit enviado por e-mail: ${enviado ? 'sim' : 'não'}</p></div>`,
     }) });
     avisado = r2.ok;
   } catch (e) {}
