@@ -851,19 +851,19 @@
     function startQuiz() {
       currentQuestion = 0;
       score = 0;
-      // Embaralha as opções de cada pergunta, reatribui letras A-D e atualiza índice correto
-      shuffledQuestions = questions.map(q => {
-        const shuffledOpts = shuffleArray(q.options);
-        // Reatribui letras A, B, C, D na ordem de cima para baixo
+      // Embaralha as opções de cada pergunta com a resposta certa distribuída por igual entre A, B, C e D
+      // (cada letra aparece 2 ou 3 vezes por rodada; pontos e explicação ficam presos ao texto, não à letra)
+      const alvos = shuffleArray([0, 1, 2, 3, 0, 1, 2, 3].concat(shuffleArray([0, 1, 2, 3]).slice(0, Math.max(0, questions.length - 8)))).slice(0, questions.length);
+      shuffledQuestions = questions.map((q, n) => {
+        const certa = q.options[q.correct];
+        const outras = shuffleArray(q.options.filter((o, i) => i !== q.correct));
+        outras.splice(alvos[n] % q.options.length, 0, certa);
         const letters = ["A", "B", "C", "D"];
-        shuffledOpts.forEach((opt, i) => { opt.letter = letters[i]; });
-        // Encontra o novo índice da resposta correta
-        const originalCorrect = q.options[q.correct];
-        const newCorrect = shuffledOpts.findIndex(opt => opt.text === originalCorrect.text);
+        const shuffledOpts = outras.map((opt, i) => Object.assign({}, opt, { letter: letters[i] }));
         return {
           ...q,
           options: shuffledOpts,
-          correct: newCorrect
+          correct: shuffledOpts.findIndex(opt => opt.text === certa.text)
         };
       });
       renderQuestion();
