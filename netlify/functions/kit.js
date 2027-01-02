@@ -45,6 +45,7 @@ ${origem === 'arena' ? '<p>Você terminou a Arena' + (nivel ? ' com ' + nivel.re
 <p>Se você tem uma conversa difícil ou uma negociação nos próximos dias, me chama no WhatsApp escrevendo <strong>KIT</strong> e me conta em poucas linhas o que está em jogo.</p>
 <p><a href="https://wa.me/5511947909315?text=KIT%3A%20Baixei%20o%20Kit%20de%20Decis%C3%A3o%20e%20quero%20te%20contar%20uma%20conversa%20que%20estou%20vivendo." style="display:inline-block;border:2px solid #C9A84C;color:#091D39;padding:10px 20px;text-decoration:none;font-weight:bold">Me chamar no WhatsApp</a></p>
 <p>Reginaldo D'Elboux Lourenço<br>Quem decide não diz sim por medo.</p>
+${origem === 'arena' ? '<p>P.S. Seu resultado mostrou onde você cede. O <strong>Código do Não</strong> tem as 25 frases prontas para não ceder de novo: pedir aumento, barrar reajuste, segurar preço. Só para quem fez a Arena, sai por R$ 97 em vez de R$ 197:</p><p><a href="https://pay.kiwify.com.br/GP7TX1a?utm_source=email&utm_medium=arena-imediato" style="display:inline-block;background:#C9A84C;color:#091D39;padding:12px 22px;text-decoration:none;font-weight:bold">Quero o Código do Não</a></p>' : ''}
 </div>`;
   let enviado = false, avisado = false;
   try {
