@@ -507,8 +507,39 @@
     }
     .form-status { margin-top: 1rem; font-size: 0.85rem; color: var(--text-secondary); }
     .form-status a { color: var(--ouro); }
+
+    /* Código do Não: captura e oferta (02/01/2027) */
+    .captura-card h2 { font-family:'Cormorant Garamond', serif; font-size:2rem; color:var(--ouro); margin-bottom:.6rem; }
+    .captura-card p { color:var(--text-secondary); margin-bottom:1.4rem; line-height:1.6; }
+    .captura-form input[type=text], .captura-form input[type=email] { width:100%; padding:1rem 1.2rem; margin-bottom:.8rem; background:rgba(255,255,255,.05); border:1px solid var(--border); border-radius:4px; color:var(--text-primary); font-size:1rem; font-family:'Inter',sans-serif; }
+    .captura-form input:focus { outline:none; border-color:var(--ouro); }
+    .captura-form .lgpd { display:flex; gap:.6rem; align-items:flex-start; font-size:.8rem; color:var(--text-muted); margin:.4rem 0 1.2rem; text-align:left; }
+    .captura-form .lgpd a { color:var(--ouro); }
+    .captura-form button { width:100%; }
+    .oferta-cdn { margin-top:2.5rem; padding:2.2rem 2rem; border:2px solid var(--ouro); border-radius:6px; background:linear-gradient(180deg, rgba(201,168,76,.14), rgba(201,168,76,.04)); text-align:center; }
+    .oferta-cdn .selo { display:inline-block; font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--petroleo); background:var(--ouro); padding:.35rem .8rem; border-radius:2px; margin-bottom:1rem; font-weight:700; }
+    .oferta-cdn h3 { font-family:'Cormorant Garamond', serif; font-size:1.9rem; color:var(--text-primary); line-height:1.2; margin-bottom:.8rem; }
+    .oferta-cdn p { color:var(--text-secondary); max-width:540px; margin:0 auto 1.2rem; line-height:1.6; }
+    .oferta-cdn .preco { font-size:1rem; color:var(--text-secondary); margin-bottom:1.3rem; }
+    .oferta-cdn .preco s { color:var(--text-muted); }
+    .oferta-cdn .preco b { color:var(--ouro); font-size:1.6rem; }
+    .oferta-cdn .btn { display:inline-block; font-weight:700; }
+    .oferta-cdn .garantia { font-size:.78rem; color:var(--text-muted); margin-top:.9rem; }
   </style>
   <script>
+    // Código do Não: link da oferta de R$ 97 na Kiwify
+    window.LINK_CODIGO_NAO = 'https://pay.kiwify.com.br/GP7TX1a';
+    window.rnLinkCodigoNao = function () {
+      document.querySelectorAll('.js-codigo-nao').forEach(function (a) {
+        if (/^https?:/.test(window.LINK_CODIGO_NAO)) {
+          var u = new URL(window.LINK_CODIGO_NAO);
+          u.searchParams.set('utm_source', (window.rnCanal || 'direto').split('/')[0]);
+          u.searchParams.set('utm_medium', location.pathname.replace(/^\/|\.html$/g, '') || 'site');
+          a.href = u.toString();
+          a.addEventListener('click', function () { if (window.rnEvento) window.rnEvento('clique_codigo_nao', { origem: location.pathname }); });
+        } else { a.removeAttribute('href'); a.textContent = '[prévia] link da Kiwify entra aqui'; }
+      });
+    };
     // Envia formulários do Formspree sem sair da página
     // De onde a pessoa veio (primeira página da visita): utm_source ou site de origem
     window.rnCanal = (function () {
@@ -640,6 +671,14 @@
           <h3>Kit liberado</h3>
           <p>O download começou automaticamente. Se não iniciar, clique no&nbsp;botão&nbsp;abaixo.</p>
           <a href="/kit-v2.pdf" download class="btn btn-primary download-btn">Baixar&nbsp;o&nbsp;Kit</a>
+          <div class="oferta-cdn">
+            <div class="selo">Só para quem baixou o Kit</div>
+            <h3>O Kit organiza a sua cabeça. O Código do Não te dá a frase na hora H.</h3>
+            <p>O seu Kit já está baixando. Se você tem uma conversa difícil esta semana e não quer travar na hora, leve as 25 frases prontas para pedir aumento, barrar reajuste, segurar o seu preço e dizer não sem justificar.</p>
+            <div class="preco">De <s>R$ 197</s> por <b>R$ 97</b> nesta página</div>
+            <a href="#" class="btn btn-primary js-codigo-nao" target="_blank" rel="noopener">Quero o Código do Não por R$&nbsp;97&nbsp;→</a>
+            <div class="garantia">Acesso na hora · Garantia de 7 dias · Uma única frase aplicada paga 10x esse valor</div>
+          </div>
           <div class="ponte">
             <p>O Kit organiza a sua decisão. O treinamento comercial prepara o seu time inteiro para&nbsp;segurar&nbsp;preço.</p>
             <a href="/para-empresas.html#treinamento" class="btn btn-outline">Ver o&nbsp;treinamento&nbsp;comercial</a>
@@ -724,6 +763,7 @@
       submitBtn.style.display = 'none';
       kitNote.style.display = 'none';
       successMessage.classList.add('active');
+      window.rnLinkCodigoNao();
       rnBaixarKit();
     }
     // o kit é entregue mesmo se o cadastro falhar
